@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Medication Checks - Medication Second Opinion</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="css/custom.css">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark mb-4">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <img src="images/logo.png" alt="Medication Second Opinion Logo" height="40">
+                Medication Second Opinion
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html"><i class="fas fa-home medical-icon"></i>Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="profile.html"><i class="fas fa-user medical-icon"></i>My Profile</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="medications.html"><i class="fas fa-pills medical-icon"></i>My Medications</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="checks.html"><i class="fas fa-clipboard-check medical-icon"></i>Medication Checks</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="symptoms.html"><i class="fas fa-stethoscope medical-icon"></i>Symptom Checker</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="reports.html"><i class="fas fa-file-medical-alt medical-icon"></i>Reports</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <h1 class="mb-4"><i class="fas fa-clipboard-check me-2"></i>Medication Checks</h1>
+        
+        <div class="row mb-4">
+            <div class="col-md-8">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="mb-0"><i class="fas fa-search me-2"></i>Select Medications to Check</h5>
+                    </div>
+                    <div class="card-body">
+                        <p>Select the medications you want to check for interactions, dosage issues, and allergy conflicts.</p>
+                        <form id="medicationCheckForm">
+                            <div class="mb-3">
+                                <label class="form-label">Your Medications</label>
+                                <div id="userMedicationsCheckboxes" class="mb-3">
+                                    <div class="d-flex align-items-center justify-content-center py-4">
+                                        <div class="loading-spinner"></div>
+                                        <span class="ms-3">Loading your medications...</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <label for="additionalMedication" class="form-label">Add Other Medication</label>
+                                <div class="input-group mb-3">
+                                    <span class="input-group-text"><i class="fas fa-prescription-bottle-alt"></i></span>
+                                    <input type="text" class="form-control" id="additionalMedication" placeholder="Enter medication name">
+                                    <button class="btn btn-outline-primary" type="button" onclick="addTemporaryMedication()">
+                                        <i class="fas fa-plus me-2"></i>Add
+                                    </button>
+                                </div>
+                                <div id="temporaryMedicationsList" class="mt-2"></div>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Check Types</label>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="checkInteractions" checked>
+                                    <label class="form-check-label" for="checkInteractions">
+                                        <i class="fas fa-exchange-alt me-2 text-primary"></i>Drug Interactions
+                                    </label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="checkDosage" checked>
+                                    <label class="form-check-label" for="checkDosage">
+                                        <i class="fas fa-balance-scale me-2 text-primary"></i>Dosage Appropriateness
+                                    </label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="checkAllergies" checked>
+                                    <label class="form-check-label" for="checkAllergies">
+                                        <i class="fas fa-allergies me-2 text-primary"></i>Allergy Conflicts
+                                    </label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="checkAlternatives">
+                                    <label class="form-check-label" for="checkAlternatives">
+                                        <i class="fas fa-retweet me-2 text-primary"></i>Alternative Medications
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="d-grid">
+                                <button type="button" class="btn btn-primary" onclick="performMedicationCheck()">
+                                    <i class="fas fa-search me-2"></i>Perform Check
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <h5 class="mb-0"><i class="fas fa-history me-2"></i>Recent Checks</h5>
+                    </div>
+                    <div class="card-body">
+                        <div id="recentChecks">
+                            <p class="text-muted text-center">No recent checks found</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="mb-0"><i class="fas fa-info-circle me-2"></i>Why Check Your Medications?</h5>
+                    </div>
+                    <div class="card-body">
+                        <ul class="list-unstyled">
+                            <li class="mb-3">
+                                <i class="fas fa-exclamation-triangle text-warning me-2"></i>
+                                <strong>Prevent Harmful Interactions:</strong> Some medications can interact negatively when taken together.
+                            </li>
+                            <li class="mb-3">
+                                <i class="fas fa-check-circle text-success me-2"></i>
+                                <strong>Verify Dosage:</strong> Ensure your medication dosage is appropriate for your age, weight, and condition.
+                            </li>
+                            <li class="mb-3">
+                                <i class="fas fa-shield-alt text-primary me-2"></i>
+                                <strong>Avoid Allergic Reactions:</strong> Identify medications that may trigger your allergies.
+                            </li>
+                            <li>
+                                <i class="fas fa-lightbulb text-warning me-2"></i>
+                                <strong>Discover Alternatives:</strong> Find potentially better options based on the latest guidelines.
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div id="checkResultsContainer" style="display: none;">
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h5 class="mb-0"><i class="fas fa-clipboard-list me-2"></i>Check Results</h5>
+                </div>
+                <div class="card-body">
+                    <div id="checkResultsSummary" class="mb-4">
+                        <!-- Summary will be inserted here -->
+                    </div>
+                    
+                    <ul class="nav nav-tabs" id="resultTabs" role="tablist">
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link active" id="interactions-tab" data-bs-toggle="tab" data-bs-target="#interactions" type="button" role="tab">
+                                <i class="fas fa-exchange-alt me-2"></i>Interactions
+                            </button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="dosage-tab" data-bs-toggle="tab" data-bs-target="#dosage" type="button" role="tab">
+                                <i class="fas fa-balance-scale me-2"></i>Dosage
+                            </button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="allergies-tab" data-bs-toggle="tab" data-bs-target="#allergies" type="button" role="tab">
+                                <i class="fas fa-allergies me-2"></i>Allergies
+                            </button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="alternatives-tab" data-bs-toggle="tab" data-bs-target="#alternatives" type="button" role="tab">
+                                <i class="fas fa-retweet me-2"></i>Alternatives
+                            </button>
+                        </li>
+                    </ul>
+                    <div class="tab-content p-3 border border-top-0 rounded-bottom" id="resultTabsContent">
+                        <div class="tab-pane fade show active" id="interactions" role="tabpanel">
+                            <div id="interactionsContent">
+                                <!-- Interactions content will be inserted here -->
+                            </div>
+                        </div>
+                        <div class="tab-pane fade" id="dosage" role="tabpanel">
+                            <div id="dosageContent">
+                                <!-- Dosage content will be inserted here -->
+                            </div>
+                        </div>
+                        <div class="tab-pane fade" id="allergies" role="tabpanel">
+                            <div id="allergiesContent">
+                                <!-- Allergies content will be inserted here -->
+                            </div>
+                        </div>
+                        <div class="tab-pane fade" id="alternatives" role="tabpanel">
+                            <div id="alternativesContent">
+                                <!-- Alternatives content will be inserted here -->
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="d-flex justify-content-between mt-4">
+                        <button class="btn btn-secondary" onclick="printResults()">
+                            <i class="fas fa-print me-2"></i>Print Results
+                        </button>
+                        <button class="btn btn-primary" onclick="saveToReport()">
+                            <i class="fas fa-save me-2"></i>Save to Reports
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="alert alert-info">
+                <div class="d-flex">
+                    <div class="me-3">
+                        <i class="fas fa-info-circle fa-2x"></i>
+                    </div>
+                    <div>
+                        <h5 class="alert-heading">Important Note</h5>
+                        <p class="mb-0">This information is provided as a second opinion and should not replace professional medical advice. Always consult with your healthcare provider before making any changes to your medication regimen.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="bg-light text-center text-lg-start mt-5">
+        <div class="container p-4">
+            <div class="row">
+                <div class="col-lg-4 col-md-12 mb-4 mb-md-0">
+                    <h5>Medication Second Opinion</h5>
+                    <p>
+                        An AI-powered medication assistant that helps patients verify if their prescribed medication is the best option and checks for potential risks.
+                    </p>
+                </div>
+                <div class="col-lg-4 col-md-6 mb-4 mb-md-0">
+                    <h5>Quick Links</h5>
+                    <ul class="list-unstyled mb-0">
+                        <li><a href="#" class="text-decoration-none">About Us</a></li>
+                        <li><a href="#" class="text-decoration-none">How It Works</a></li>
+                        <li><a href="#" class="text-decoration-none">Privacy Policy</a></li>
+                        <li><a href="#" class="text-decoration-none">Terms of Service</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-4 col-md-6 mb-4 mb-md-0">
+                    <h5>Contact Us</h5>
+                    <ul class="list-unstyled mb-0">
+                        <li><i class="fas fa-envelope me-2"></i><a href="mailto:support@medsecondopinion.com" class="text-decoration-none">support@medsecondopinion.com</a></li>
+                        <li><i class="fas fa-phone me-2"></i><a href="tel:+1234567890" class="text-decoration-none">+1 (234) 567-890</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="text-center p-3" style="background-color: rgba(0, 0, 0, 0.05);">
+            <div class="mb-2">
+                <span class="badge bg-primary me-1">HIPAA Compliant</span>
+                <span class="badge bg-primary me-1">Secure</span>
+                <span class="badge bg-primary">Evidence-Based</span>
+            </div>
+            <p class="mb-0">© 2025 Medication Second Opinion - This application is not a substitute for professional medical advice.</p>
+            <p class="small text-muted mb-0">Always consult with a qualified healthcare provider before making any changes to your medication regimen.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Check if user is logged in
+            const token = localStorage.getItem('token');
+            const userId = localStorage.getItem('userId');
+            
+            if (!token || !userId) {
+                // Redirect to login page if not logged in
+                window.location.href = 'index.html';
+                return;
+            }
+            
+            // Load user medications for checkboxes
+            loadUserMedicationsForCheck();
+            
+            // Load recent checks
+            loadRecentChecks();
+        });
+
+        function loadUserMedicationsForCheck() {
+            // For demo purposes, we'll use mock data from localStorage
+            setTimeout(() => {
+                const medications = JSON.parse(localStorage.getItem('userMedications') || '[]');
+                const medicationsCheckboxesElement = document.getElementById('userMedicationsCheckboxes');
+                
+                if (medications.length === 0) {
+                    medicationsCheckboxesElement.innerHTML = `
+                        <div class="alert alert-info">
+                            <i class="fas fa-info-circle me-2"></i>You haven't added any medications yet. 
+                            <a href="medications.html" class="alert-link">Add medications</a> to check for interactions.
+                        </div>
+                    `;
+                    return;
+                }
+                
+                let html = '';
+                
+                medications.forEach((medication, index) => {
+                    html += `
+                        <div class="form-check mb-2">
+                            <input class="form-check-input" type="checkbox" id="medication-${index}" value="${index}" checked>
+                            <label class="form-check-label" for="medication-${index}">
+                                <strong>${medication.name}</strong> ${medication.dosage} - ${medication.frequency}
+                            </label>
+                        </div>
+                    `;
+                });
+                
+                medicationsCheckboxesElement.innerHTML = html;
+            }, 1000); // Simulate loading delay
+        }
+
+        function loadRecentChecks() {
+            // For demo purposes, we'll use mock data
+            const recentChecks = JSON.parse(localStorage.getItem('recentChecks') || '[]');
+            const recentChecksElement = document.getElementById('recentChecks');
+            
+            if (recentChecks.length === 0) {
+                return;
+            }
+            
+            let html = '<ul class="list-group list-group-flush">';
+            
+            recentChecks.slice(0, 3).forEach((check, index) => {
+                html += `
+                    <li class="list-group-item px-0">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <small class="text-muted">${new Date(check.date).toLocaleDateString()}</small>
+                                <p class="mb-0">${check.medications.join(', ')}</p>
+                            </div>
+                            <button class="btn btn-sm btn-outline-primary" onclick="loadSavedCheck(${index})">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                    </li>
+                `;
+            });
+            
+            html += '</ul>';
+            recentChecksElement.innerHTML = html;
+        }
+
+        function addTemporaryMedication() {
+            const medicationName = document.getElementById('additionalMedication').value.trim();
+            
+            if (!medicationName) {
+                return;
+            }
+            
+            const temporaryMedicationsList = document.getElementById('temporaryMedicationsList');
+            const tempMeds = temporaryMedicationsList.querySelectorAll('.temp-med').length;
+            
+            const tempMedHtml = `
+                <div class="temp-med badge bg-light text-dark p-2 me-2 mb-2" data-name="${medicationName}">
+                    ${medicationName}
+                    <button type="button" class="btn-close ms-2" onclick="removeTemporaryMedication(this)" aria-label="Remove"></button>
+                </div>
+            `;
+            
+            temporaryMedicationsList.insertAdjacentHTML('beforeend', tempMedHtml);
+            document.getElementById('additionalMedication').value = '';
+        }
+
+        function removeTemporaryMedication(element) {
+            element.closest('.temp-med').remove();
+        }
+
+        function performMedicationCheck() {
+            // Show loading spinner
+            document.getElementById('checkResultsContainer').style.display = 'none';
+            const loadingHtml = `
+                <div class="text-center py-5" id="loadingResults">
+                    <div class="loading-spinner"></div>
+                    <p class="mt-3">Analyzing medications and checking for interactions...</p>
+                </div>
+            `;
+            document.querySelector('.container').insertAdjacentHTML('beforeend', loadingHtml);
+            
+            // Get selected medications
+            const selectedMedications = [];
+            const checkboxes = document.querySelectorAll('#userMedicationsCheckboxes input[type="checkbox"]:checked');
+            const medications = JSON.parse(localStorage.getItem('userMedications') || '[]');
+            
+            checkboxes.forEach(checkbox => {
+                const index = parseInt(checkbox.value);
+                if (medications[index]) {
+                    selectedMedications.push(medications[index]);
+                }
+            });
+            
+            // Add temporary medications
+            const tempMeds = document.querySelectorAll('.temp-med');
+            tempMeds.forEach(tempMed => {
+                const name = tempMed.getAttribute('data-name');
+                selectedMedications.push({
+                    name: name,
+                    dosage: 'Unknown',
+                    frequency: 'Unknown'
+                });
+            });
+            
+            // Check if any medications are selected
+            if (selectedMedications.length === 0) {
+                alert('Please select at least one medication to check');
+                document.getElementById('loadingResults').remove();
+                return;
+            }
+            
+            // Get check types
+            const checkInteractions = document.getElementById('checkInteractions').checked;
+            const checkDosage = document.getElementById('checkDosage').checked;
+            const checkAllergies = document.getElementById('checkAllergies').checked;
+            const checkAlternatives = document.getElementById('checkAlternatives').checked;
+            
+            // Simulate API call delay
+            setTimeout(() => {
+                // Remove loading spinner
+                document.getElementById('loadingResults').remove();
+                
+                // Generate mock results
+                generateMockResults(selectedMedications, checkInteractions, checkDosage, checkAllergies, checkAlternatives);
+                
+                // Show results
+                document.getElementById('checkResultsContainer').style.display = 'block';
+                
+                // Scroll to results
+                document.getElementById('checkResultsContainer').scrollIntoView({ behavior: 'smooth' });
+                
+                // Save to recent checks
+                saveToRecentChecks(selectedMedications);
+            }, 2000);
+        }
+
+        function generateMockResults(medications, checkInteractions, checkDosage, checkAllergies, checkAlternatives) {
+            // Generate summary
+            let issuesFound = 0;
+            let severityLevel = 'low';
+            
+            // For demo purposes, we'll generate random issues based on number of medications
+            if (medications.length > 1) {
+                issuesFound += Math.floor(Math.random() * 3); // 0-2 interaction issues
+            }
+            
+            if (checkDosage) {
+                issuesFound += Math.floor(Math.random() * 2); // 0-1 dosage issues
+            }
+            
+            if (checkAllergies) {
+                issuesFound += Math.floor(Math.random() * 2); // 0-1 allergy issues
+            }
+            
+            if (issuesFound > 3) {
+                severityLevel = 'high';
+            } else if (issuesFound > 1) {
+                severityLevel = 'medium';
+            }
+            
+            const summaryHtml = `
+                <div class="alert ${issuesFound > 0 ? 'alert-warning' : 'alert-success'}">
+                    <div class="d-flex">
+                        <div class="me-3">
+                            <i class="fas ${issuesFound > 0 ? 'fa-exclamation-triangle' : 'fa-check-circle'} fa-2x"></i>
+                        </div>
+                        <div>
+                            <h5 class="alert-heading">${issuesFound > 0 ? `${issuesFound} Potential Issues Found` : 'No Issues Found'}</h5>
+                            <p class="mb-0">
+                                ${issuesFound > 0 
+                                    ? `We've identified ${issuesFound} potential issues with your medications. Overall risk level: <span class="severity-${severityLevel}">${severityLevel.toUpperCase()}</span>.` 
+                                    : 'Your medications appear to be safe to take together based on our analysis.'}
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="d-flex flex-wrap">
+                    ${medications.map(med => `
+                        <div class="badge bg-primary p-2 me-2 mb-2">
+                            ${med.name} ${med.dosage !== 'Unknown' ? med.dosage : ''}
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+            
+            document.getElementById('checkResultsSummary').innerHTML = summaryHtml;
+            
+            // Generate interactions content
+            if (checkInteractions) {
+                let interactionsHtml = '';
+                
+                if (medications.length > 1 && Math.random() > 0.3) {
+                    // Generate random interactions
+                    const interactions = generateRandomInteractions(medications);
+                    
+                    if (interactions.length > 0) {
+                        interactionsHtml = `
+                            <div class="mb-3">
+                                <p>We found the following potential interactions between your medications:</p>
+                                <div class="list-group">
+                                    ${interactions.map(interaction => `
+                                        <div class="list-group-item list-group-item-action interaction-${interaction.severity}">
+                                            <div class="d-flex w-100 justify-content-between">
+                                                <h6 class="mb-1">${interaction.med1} + ${interaction.med2}</h6>
+                                                <span class="severity-${interaction.severity}">${interaction.severity.toUpperCase()}</span>
+                                            </div>
+                                            <p class="mb-1">${interaction.description}</p>
+                                            <small class="text-muted">${interaction.recommendation}</small>
+                                        </div>
+                                    `).join('')}
+                                </div>
+                            </div>
+                        `;
+                    } else {
+                        interactionsHtml = `
+                            <div class="alert alert-success">
+                                <i class="fas fa-check-circle me-2"></i>No interactions found between your medications.
+                            </div>
+                        `;
+                    }
+                } else {
+                    interactionsHtml = `
+                        <div class="alert alert-success">
+                            <i class="fas fa-check-circle me-2"></i>No interactions found between your medications.
+                        </div>
+                    `;
+                }
+                
+                document.getElementById('interactionsContent').innerHTML = interactionsHtml;
+            } else {
+                document.getElementById('interactionsContent').innerHTML = `
+                    <div class="alert alert-info">
+                        <i class="fas fa-info-circle me-2"></i>Interaction checking was not selected.
+                    </div>
+                `;
+            }
+            
+            // Generate dosage content
+            if (checkDosage) {
+                let dosageHtml = '';
+                
+                if (Math.random() > 0.7) {
+                    // Generate random dosage issue
+                    const randomMed = medications[Math.floor(Math.random() * medications.length)];
+                    
+                    dosageHtml = `
+                        <div class="alert alert-warning">
+                            <div class="d-flex">
+                                <div class="me-3">
+                                    <i class="fas fa-exclamation-triangle fa-2x"></i>
+                                </div>
+                                <div>
+                                    <h5 class="alert-heading">Potential Dosage Issue</h5>
+                                    <p class="mb-0">
+                                        The dosage of ${randomMed.name} (${randomMed.dosage}) may be ${Math.random() > 0.5 ? 'higher' : 'lower'} than typically recommended for your profile.
+                                    </p>
+                                    <hr>
+                                    <p class="mb-0">
+                                        Recommendation: Consult with your healthcare provider to review this dosage.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                } else {
+                    dosageHtml = `
+                        <div class="alert alert-success">
+                            <i class="fas fa-check-circle me-2"></i>All medication dosages appear to be within appropriate ranges.
+                        </div>
+                    `;
+                }
+                
+                document.getElementById('dosageContent').innerHTML = dosageHtml;
+            } else {
+                document.getElementById('dosageContent').innerHTML = `
+                    <div class="alert alert-info">
+                        <i class="fas fa-info-circle me-2"></i>Dosage checking was not selected.
+                    </div>
+                `;
+            }
+            
+            // Generate allergies content
+            if (checkAllergies) {
+                // For demo purposes, we'll assume the user has some allergies
+                const userAllergies = ['Penicillin', 'Sulfa'];
+                
+                let allergiesHtml = '';
+                let allergyFound = false;
+                
+                // Check if any medication might contain allergens
+                medications.forEach(med => {
+                    if (med.name.toLowerCase().includes('cillin') && userAllergies.includes('Penicillin')) {
+                        allergyFound = true;
+                        allergiesHtml += `
+                            <div class="alert alert-danger">
+                                <div class="d-flex">
+                                    <div class="me-3">
+                                        <i class="fas fa-allergies fa-2x"></i>
+                                    </div>
+                                    <div>
+                                        <h5 class="alert-heading">Allergy Alert</h5>
+                                        <p class="mb-0">
+                                            ${med.name} may contain penicillin or penicillin derivatives, which you've listed as an allergen.
+                                        </p>
+                                        <hr>
+                                        <p class="mb-0">
+                                            Recommendation: Consult with your healthcare provider immediately about this potential allergy conflict.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        `;
+                    }
+                    
+                    if (med.name.toLowerCase().includes('sulfa') && userAllergies.includes('Sulfa')) {
+                        allergyFound = true;
+                        allergiesHtml += `
+                            <div class="alert alert-danger">
+                                <div class="d-flex">
+                                    <div class="me-3">
+                                        <i class="fas fa-allergies fa-2x"></i>
+                                    </div>
+                                    <div>
+                                        <h5 class="alert-heading">Allergy Alert</h5>
+                                        <p class="mb-0">
+                                            ${med.name} may contain sulfa drugs, which you've listed as an allergen.
+                                        </p>
+                                        <hr>
+                                        <p class="mb-0">
+                                            Recommendation: Consult with your healthcare provider immediately about this potential allergy conflict.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        `;
+                    }
+                });
+                
+                if (!allergyFound) {
+                    allergiesHtml = `
+                        <div class="alert alert-success">
+                            <i class="fas fa-check-circle me-2"></i>No allergy conflicts found with your medications.
+                        </div>
+                    `;
+                }
+                
+                document.getElementById('allergiesContent').innerHTML = allergiesHtml;
+            } else {
+                document.getElementById('allergiesContent').innerHTML = `
+                    <div class="alert alert-info">
+                        <i class="fas fa-info-circle me-2"></i>Allergy checking was not selected.
+                    </div>
+                `;
+            }
+            
+            // Generate alternatives content
+            if (checkAlternatives) {
+                let alternativesHtml = '';
+                
+                // For demo purposes, we'll generate alternatives for some medications
+                const medsWithAlternatives = medications.filter(() => Math.random() > 0.5);
+                
+                if (medsWithAlternatives.length > 0) {
+                    alternativesHtml = `
+                        <p>Based on the latest guidelines, here are potential alternatives to consider:</p>
+                        <div class="list-group">
+                    `;
+                    
+                    medsWithAlternatives.forEach(med => {
+                        alternativesHtml += `
+                            <div class="list-group-item">
+                                <div class="d-flex w-100 justify-content-between">
+                                    <h6 class="mb-1">Alternatives for ${med.name}</h6>
+                                </div>
+                                <p class="mb-1">
+                                    ${generateRandomAlternatives(med.name).join(', ')}
+                                </p>
+                                <small class="text-muted">
+                                    These alternatives may offer similar benefits with potentially fewer side effects or interactions.
+                                    Always consult with your healthcare provider before switching medications.
+                                </small>
+                            </div>
+                        `;
+                    });
+                    
+                    alternativesHtml += `</div>`;
+                } else {
+                    alternativesHtml = `
+                        <div class="alert alert-info">
+                            <i class="fas fa-info-circle me-2"></i>No specific alternatives to suggest for your current medications.
+                        </div>
+                    `;
+                }
+                
+                document.getElementById('alternativesContent').innerHTML = alternativesHtml;
+            } else {
+                document.getElementById('alternativesContent').innerHTML = `
+                    <div class="alert alert-info">
+                        <i class="fas fa-info-circle me-2"></i>Alternative medication checking was not selected.
+                    </div>
+                `;
+            }
+        }
+
+        function generateRandomInteractions(medications) {
+            const interactions = [];
+            const interactionPairs = [];
+            
+            // Generate unique pairs of medications
+            for (let i = 0; i < medications.length; i++) {
+                for (let j = i + 1; j < medications.length; j++) {
+                    interactionPairs.push([medications[i], medications[j]]);
+                }
+            }
+            
+            // Randomly select some pairs to have interactions
+            interactionPairs.forEach(pair => {
+                if (Math.random() > 0.6) {
+                    const severities = ['mild', 'moderate', 'severe'];
+                    const severity = severities[Math.floor(Math.random() * severities.length)];
+                    
+                    const descriptions = [
+                        `May increase the risk of side effects when taken together.`,
+                        `May decrease the effectiveness of one or both medications.`,
+                        `May increase blood levels of one medication, potentially leading to toxicity.`,
+                        `May cause increased drowsiness or dizziness when combined.`,
+                        `May affect how your body processes one or both medications.`
+                    ];
+                    
+                    const recommendations = [
+                        `Monitor for side effects and consult your healthcare provider.`,
+                        `Consider taking these medications at different times of day.`,
+                        `Your healthcare provider may need to adjust the dosage of one or both medications.`,
+                        `Discuss with your healthcare provider if this combination is necessary.`,
+                        `Regular monitoring may be required while taking these medications together.`
+                    ];
+                    
+                    interactions.push({
+                        med1: pair[0].name,
+                        med2: pair[1].name,
+                        severity: severity,
+                        description: descriptions[Math.floor(Math.random() * descriptions.length)],
+                        recommendation: recommendations[Math.floor(Math.random() * recommendations.length)]
+                    });
+                }
+            });
+            
+            return interactions;
+        }
+
+        function generateRandomAlternatives(medicationName) {
+            // Common medication alternatives (mock data)
+            const alternativesMap = {
+                'Lisinopril': ['Enalapril', 'Ramipril', 'Losartan', 'Valsartan'],
+                'Metformin': ['Glipizide', 'Glyburide', 'Sitagliptin', 'Empagliflozin'],
+                'Atorvastatin': ['Rosuvastatin', 'Simvastatin', 'Pravastatin', 'Lovastatin'],
+                'Amlodipine': ['Nifedipine', 'Felodipine', 'Diltiazem', 'Verapamil'],
+                'Omeprazole': ['Pantoprazole', 'Lansoprazole', 'Esomeprazole', 'Famotidine'],
+                'Sertraline': ['Fluoxetine', 'Escitalopram', 'Paroxetine', 'Venlafaxine'],
+                'Ibuprofen': ['Naproxen', 'Celecoxib', 'Acetaminophen', 'Meloxicam']
+            };
+            
+            // Check if we have predefined alternatives for this medication
+            for (const med in alternativesMap) {
+                if (medicationName.toLowerCase().includes(med.toLowerCase())) {
+                    return alternativesMap[med];
+                }
+            }
+            
+            // Generate random alternatives if no predefined ones
+            const genericAlternatives = [
+                'Alternative A (Generic)',
+                'Alternative B (Generic)',
+                'Alternative C (Generic)'
+            ];
+            
+            return genericAlternatives;
+        }
+
+        function saveToRecentChecks(medications) {
+            const medicationNames = medications.map(med => med.name);
+            
+            const check = {
+                date: new Date().toISOString(),
+                medications: medicationNames,
+                results: {
+                    summary: document.getElementById('checkResultsSummary').innerHTML,
+                    interactions: document.getElementById('interactionsContent').innerHTML,
+                    dosage: document.getElementById('dosageContent').innerHTML,
+                    allergies: document.getElementById('allergiesContent').innerHTML,
+                    alternatives: document.getElementById('alternativesContent').innerHTML
+                }
+            };
+            
+            let recentChecks = JSON.parse(localStorage.getItem('recentChecks') || '[]');
+            recentChecks.unshift(check); // Add to beginning of array
+            
+            // Keep only the last 10 checks
+            if (recentChecks.length > 10) {
+                recentChecks = recentChecks.slice(0, 10);
+            }
+            
+            localStorage.setItem('recentChecks', JSON.stringify(recentChecks));
+            
+            // Reload recent checks
+            loadRecentChecks();
+        }
+
+        function loadSavedCheck(index) {
+            const recentChecks = JSON.parse(localStorage.getItem('recentChecks') || '[]');
+            const check = recentChecks[index];
+            
+            if (!check) {
+                return;
+            }
+            
+            // Load results
+            document.getElementById('checkResultsSummary').innerHTML = check.results.summary;
+            document.getElementById('interactionsContent').innerHTML = check.results.interactions;
+            document.getElementById('dosageContent').innerHTML = check.results.dosage;
+            document.getElementById('allergiesContent').innerHTML = check.results.allergies;
+            document.getElementById('alternativesContent').innerHTML = check.results.alternatives;
+            
+            // Show results
+            document.getElementById('checkResultsContainer').style.display = 'block';
+            
+            // Scroll to results
+            document.getElementById('checkResultsContainer').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function printResults() {
+            window.print();
+        }
+
+        function saveToReport() {
+            // For demo purposes, we'll just show a success message
+            const alertHTML = `
+                <div class="alert alert-success alert-dismissible fade show" role="alert">
+                    <i class="fas fa-check-circle me-2"></i>Check results saved to reports!
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            `;
+            document.querySelector('.container').insertAdjacentHTML('afterbegin', alertHTML);
+            
+            // Remove alert after 3 seconds
+            setTimeout(() => {
+                const alert = document.querySelector('.alert-dismissible');
+                if (alert) {
+                    alert.remove();
+                }
+            }, 3000);
+            
+            // Save to reports in localStorage
+            const report = {
+                type: 'medication_check',
+                date: new Date().toISOString(),
+                title: 'Medication Check Report',
+                content: document.getElementById('checkResultsContainer').innerHTML
+            };
+            
+            let reports = JSON.parse(localStorage.getItem('userReports') || '[]');
+            reports.unshift(report);
+            localStorage.setItem('userReports', JSON.stringify(reports));
+        }
+    </script>
+</body>
+</html>

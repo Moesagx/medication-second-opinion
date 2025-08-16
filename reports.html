@@ -1,0 +1,1423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reports - Medication Second Opinion</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="css/custom.css">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark mb-4 no-print">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <img src="images/logo.png" alt="Medication Second Opinion Logo" height="40">
+                Medication Second Opinion
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html"><i class="fas fa-home medical-icon"></i>Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="profile.html"><i class="fas fa-user medical-icon"></i>My Profile</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="medications.html"><i class="fas fa-pills medical-icon"></i>My Medications</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="checks.html"><i class="fas fa-clipboard-check medical-icon"></i>Medication Checks</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="symptoms.html"><i class="fas fa-stethoscope medical-icon"></i>Symptom Checker</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="reports.html"><i class="fas fa-file-medical-alt medical-icon"></i>Reports</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="d-flex justify-content-between align-items-center mb-4 no-print">
+            <h1><i class="fas fa-file-medical-alt me-2"></i>Reports</h1>
+            <div>
+                <button class="btn btn-primary" onclick="generateNewReport()">
+                    <i class="fas fa-plus me-2"></i>Generate New Report
+                </button>
+            </div>
+        </div>
+        
+        <div id="reportsList" class="row no-print">
+            <!-- Reports list will be loaded here -->
+            <div class="col-12">
+                <div class="d-flex align-items-center justify-content-center py-4">
+                    <div class="loading-spinner"></div>
+                    <span class="ms-3">Loading your reports...</span>
+                </div>
+            </div>
+        </div>
+        
+        <div id="reportView" style="display: none;">
+            <div class="card">
+                <div class="card-header d-flex justify-content-between align-items-center no-print">
+                    <span id="reportTitle">Report</span>
+                    <div>
+                        <button class="btn btn-sm btn-outline-light" onclick="printReport()">
+                            <i class="fas fa-print me-1"></i>Print
+                        </button>
+                        <button class="btn btn-sm btn-outline-light" onclick="shareReport()">
+                            <i class="fas fa-share-alt me-1"></i>Share
+                        </button>
+                        <button class="btn btn-sm btn-outline-light" onclick="backToReports()">
+                            <i class="fas fa-arrow-left me-1"></i>Back
+                        </button>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div id="reportContent">
+                        <!-- Report content will be loaded here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Generate Report Modal -->
+        <div class="modal fade" id="generateReportModal" tabindex="-1">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title"><i class="fas fa-file-medical me-2"></i>Generate New Report</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <form id="generateReportForm">
+                            <div class="mb-3">
+                                <label for="reportType" class="form-label">Report Type</label>
+                                <select class="form-select" id="reportType" required>
+                                    <option value="">Select Report Type</option>
+                                    <option value="medication_check">Medication Check Report</option>
+                                    <option value="symptom_check">Symptom Check Report</option>
+                                    <option value="comprehensive">Comprehensive Health Report</option>
+                                </select>
+                            </div>
+                            <div class="mb-3">
+                                <label for="reportFormat" class="form-label">Report Format</label>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="reportFormat" id="formatDetailed" value="detailed" checked>
+                                    <label class="form-check-label" for="formatDetailed">
+                                        <i class="fas fa-list-ul me-2"></i>Detailed Report
+                                        <small class="d-block text-muted">Includes all information and analysis</small>
+                                    </label>
+                                </div>
+                                <div class="form-check mt-2">
+                                    <input class="form-check-input" type="radio" name="reportFormat" id="formatSummary" value="summary">
+                                    <label class="form-check-label" for="formatSummary">
+                                        <i class="fas fa-file-alt me-2"></i>Summary Report
+                                        <small class="d-block text-muted">Brief overview with key findings only</small>
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Report Options</label>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="includeRecommendations" checked>
+                                    <label class="form-check-label" for="includeRecommendations">
+                                        Include recommendations
+                                    </label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="includeAlternatives" checked>
+                                    <label class="form-check-label" for="includeAlternatives">
+                                        Include alternative medications
+                                    </label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="includeMedicalHistory">
+                                    <label class="form-check-label" for="includeMedicalHistory">
+                                        Include medical history
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <label for="reportRecipient" class="form-label">Report For</label>
+                                <select class="form-select" id="reportRecipient">
+                                    <option value="self">Personal Use</option>
+                                    <option value="doctor">Primary Care Physician</option>
+                                    <option value="specialist">Specialist</option>
+                                    <option value="pharmacist">Pharmacist</option>
+                                </select>
+                            </div>
+                        </form>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                        <button type="button" class="btn btn-primary" onclick="createReport()">
+                            <i class="fas fa-file-medical me-2"></i>Generate Report
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Share Report Modal -->
+        <div class="modal fade" id="shareReportModal" tabindex="-1">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title"><i class="fas fa-share-alt me-2"></i>Share Report with Healthcare Provider</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="mb-3">
+                            <label for="providerType" class="form-label">Provider Type</label>
+                            <select class="form-select" id="providerType">
+                                <option value="doctor">Doctor</option>
+                                <option value="specialist">Specialist</option>
+                                <option value="pharmacist">Pharmacist</option>
+                                <option value="other">Other Healthcare Provider</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label for="providerEmail" class="form-label">Provider's Email</label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="fas fa-envelope"></i></span>
+                                <input type="email" class="form-control" id="providerEmail" placeholder="doctor@example.com">
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="shareMessage" class="form-label">Message (Optional)</label>
+                            <textarea class="form-control" id="shareMessage" rows="3" placeholder="Add a message to your healthcare provider..."></textarea>
+                        </div>
+                        <div class="mb-3">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="generateAccessCode" checked>
+                                <label class="form-check-label" for="generateAccessCode">
+                                    Generate access code for secure viewing
+                                </label>
+                                <small class="form-text text-muted d-block">
+                                    Recommended for HIPAA compliance and data security
+                                </small>
+                            </div>
+                        </div>
+                        <div class="alert alert-info">
+                            <div class="d-flex">
+                                <div class="me-3">
+                                    <i class="fas fa-info-circle fa-2x"></i>
+                                </div>
+                                <div>
+                                    <p class="mb-0">Your healthcare provider will receive an email with a secure link to view your report. No account creation is required.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                        <button type="button" class="btn btn-primary" onclick="sendReport()">
+                            <i class="fas fa-paper-plane me-2"></i>Send Report
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Access Code Modal -->
+        <div class="modal fade" id="accessCodeModal" tabindex="-1">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title"><i class="fas fa-key me-2"></i>Report Access Code</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body text-center">
+                        <div class="mb-4">
+                            <i class="fas fa-check-circle text-success fa-4x"></i>
+                            <h4 class="mt-3">Report Shared Successfully</h4>
+                        </div>
+                        <p>Please provide this access code to your healthcare provider:</p>
+                        <div class="access-code-display my-4">
+                            <h3 id="accessCode">ABC123</h3>
+                        </div>
+                        <div class="alert alert-warning">
+                            <i class="fas fa-exclamation-triangle me-2"></i>
+                            This access code will expire in 30 days for security purposes.
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                        <button type="button" class="btn btn-primary" onclick="copyAccessCode()">
+                            <i class="fas fa-copy me-2"></i>Copy Code
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="bg-light text-center text-lg-start mt-5 no-print">
+        <div class="container p-4">
+            <div class="row">
+                <div class="col-lg-4 col-md-12 mb-4 mb-md-0">
+                    <h5>Medication Second Opinion</h5>
+                    <p>
+                        An AI-powered medication assistant that helps patients verify if their prescribed medication is the best option and checks for potential risks.
+                    </p>
+                </div>
+                <div class="col-lg-4 col-md-6 mb-4 mb-md-0">
+                    <h5>Quick Links</h5>
+                    <ul class="list-unstyled mb-0">
+                        <li><a href="#" class="text-decoration-none">About Us</a></li>
+                        <li><a href="#" class="text-decoration-none">How It Works</a></li>
+                        <li><a href="#" class="text-decoration-none">Privacy Policy</a></li>
+                        <li><a href="#" class="text-decoration-none">Terms of Service</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-4 col-md-6 mb-4 mb-md-0">
+                    <h5>Contact Us</h5>
+                    <ul class="list-unstyled mb-0">
+                        <li><i class="fas fa-envelope me-2"></i><a href="mailto:support@medsecondopinion.com" class="text-decoration-none">support@medsecondopinion.com</a></li>
+                        <li><i class="fas fa-phone me-2"></i><a href="tel:+1234567890" class="text-decoration-none">+1 (234) 567-890</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="text-center p-3" style="background-color: rgba(0, 0, 0, 0.05);">
+            <div class="mb-2">
+                <span class="badge bg-primary me-1">HIPAA Compliant</span>
+                <span class="badge bg-primary me-1">Secure</span>
+                <span class="badge bg-primary">Evidence-Based</span>
+            </div>
+            <p class="mb-0">© 2025 Medication Second Opinion - This application is not a substitute for professional medical advice.</p>
+            <p class="small text-muted mb-0">Always consult with a qualified healthcare provider before making any changes to your medication regimen.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+        // Reports page specific JavaScript
+        let currentReportId = null;
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            // Check if user is logged in
+            const token = localStorage.getItem('token');
+            const userId = localStorage.getItem('userId');
+            
+            if (!token || !userId) {
+                // Redirect to login page if not logged in
+                window.location.href = 'index.html';
+                return;
+            }
+            
+            // Load reports
+            loadReports();
+            
+            // Check if a specific report type was passed in URL
+            const urlParams = new URLSearchParams(window.location.search);
+            const reportType = urlParams.get('type');
+            
+            if (reportType) {
+                // Pre-select this report type and open modal
+                setTimeout(() => {
+                    document.getElementById('reportType').value = reportType;
+                    generateNewReport();
+                }, 500);
+            }
+        });
+
+        function loadReports() {
+            // For demo purposes, we'll use mock data
+            // In a real app, this would fetch from the API
+            setTimeout(() => {
+                const reports = JSON.parse(localStorage.getItem('userReports') || '[]');
+                const reportsListElement = document.getElementById('reportsList');
+                
+                if (reports.length === 0) {
+                    reportsListElement.innerHTML = `
+                        <div class="col-12">
+                            <div class="alert alert-info">
+                                <div class="d-flex">
+                                    <div class="me-3">
+                                        <i class="fas fa-info-circle fa-2x"></i>
+                                    </div>
+                                    <div>
+                                        <h5 class="alert-heading">No Reports Found</h5>
+                                        <p class="mb-0">You haven't generated any reports yet. Click the "Generate New Report" button to create your first report.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                    return;
+                }
+                
+                let html = '';
+                reports.forEach((report, index) => {
+                    const reportDate = new Date(report.date).toLocaleDateString();
+                    let typeIcon = '';
+                    let typeText = '';
+                    let bgColor = '';
+                    
+                    switch (report.type) {
+                        case 'medication_check':
+                            typeIcon = 'fa-pills';
+                            typeText = 'Medication Check';
+                            bgColor = 'bg-primary';
+                            break;
+                        case 'symptom_check':
+                            typeIcon = 'fa-stethoscope';
+                            typeText = 'Symptom Check';
+                            bgColor = 'bg-info';
+                            break;
+                        case 'comprehensive':
+                            typeIcon = 'fa-clipboard-list';
+                            typeText = 'Comprehensive Health';
+                            bgColor = 'bg-success';
+                            break;
+                    }
+                    
+                    html += `
+                        <div class="col-md-6 col-lg-4 mb-4">
+                            <div class="card report-card h-100">
+                                <div class="card-header d-flex justify-content-between align-items-center">
+                                    <span><i class="fas ${typeIcon} me-2"></i>${typeText} Report</span>
+                                    <span class="badge ${bgColor}">${reportDate}</span>
+                                </div>
+                                <div class="card-body">
+                                    <h6 class="card-title">${report.title || 'Medical Report'}</h6>
+                                    <p class="card-text small text-muted">
+                                        ${report.summary || 'This report contains information about your health and medications.'}
+                                    </p>
+                                    <div class="report-tags mt-3">
+                                        ${report.tags ? report.tags.map(tag => `<span class="badge bg-light text-dark me-1">${tag}</span>`).join('') : ''}
+                                    </div>
+                                </div>
+                                <div class="card-footer bg-transparent">
+                                    <div class="d-flex justify-content-between">
+                                        <button class="btn btn-sm btn-outline-danger" onclick="deleteReport(${index})">
+                                            <i class="fas fa-trash-alt me-1"></i>Delete
+                                        </button>
+                                        <button class="btn btn-sm btn-primary" onclick="viewReport(${index})">
+                                            <i class="fas fa-eye me-1"></i>View Report
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                });
+                
+                reportsListElement.innerHTML = html;
+            }, 1000); // Simulate loading delay
+        }
+
+        function generateNewReport() {
+            const modal = new bootstrap.Modal(document.getElementById('generateReportModal'));
+            modal.show();
+        }
+
+        function createReport() {
+            const reportType = document.getElementById('reportType').value;
+            const reportFormat = document.querySelector('input[name="reportFormat"]:checked').value;
+            const includeRecommendations = document.getElementById('includeRecommendations').checked;
+            const includeAlternatives = document.getElementById('includeAlternatives').checked;
+            const includeMedicalHistory = document.getElementById('includeMedicalHistory').checked;
+            const reportRecipient = document.getElementById('reportRecipient').value;
+            
+            if (!reportType) {
+                alert('Please select a report type');
+                return;
+            }
+            
+            // Show loading indicator
+            const modal = bootstrap.Modal.getInstance(document.getElementById('generateReportModal'));
+            modal.hide();
+            
+            const loadingHtml = `
+                <div class="text-center py-5" id="loadingReport">
+                    <div class="loading-spinner large"></div>
+                    <p class="mt-3">Generating your report...</p>
+                    <p class="text-muted small">This may take a few moments</p>
+                </div>
+            `;
+            document.querySelector('.container').insertAdjacentHTML('beforeend', loadingHtml);
+            
+            // For demo purposes, we'll use mock data and simulate API delay
+            // In a real app, this would call the API
+            setTimeout(() => {
+                // Remove loading indicator
+                document.getElementById('loadingReport').remove();
+                
+                // Generate mock report
+                const report = generateMockReport(
+                    reportType, 
+                    reportFormat, 
+                    includeRecommendations,
+                    includeAlternatives,
+                    includeMedicalHistory,
+                    reportRecipient
+                );
+                
+                // Save report
+                let reports = JSON.parse(localStorage.getItem('userReports') || '[]');
+                reports.unshift(report);
+                localStorage.setItem('userReports', JSON.stringify(reports));
+                
+                // Reload reports list
+                loadReports();
+                
+                // Show success message
+                const alertHTML = `
+                    <div class="alert alert-success alert-dismissible fade show" role="alert">
+                        <i class="fas fa-check-circle me-2"></i>Report generated successfully!
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                `;
+                document.querySelector('.container').insertAdjacentHTML('afterbegin', alertHTML);
+                
+                // Remove alert after 3 seconds
+                setTimeout(() => {
+                    const alert = document.querySelector('.alert-dismissible');
+                    if (alert) {
+                        alert.remove();
+                    }
+                }, 3000);
+            }, 2000);
+        }
+
+        function generateMockReport(reportType, reportFormat, includeRecommendations, includeAlternatives, includeMedicalHistory, reportRecipient) {
+            const medications = JSON.parse(localStorage.getItem('userMedications') || '[]');
+            const userProfile = JSON.parse(localStorage.getItem('userProfile') || '{}');
+            const allergies = JSON.parse(localStorage.getItem('userAllergies') || '[]');
+            const conditions = JSON.parse(localStorage.getItem('userConditions') || '[]');
+            
+            let reportTitle = '';
+            let reportContent = '';
+            let reportSummary = '';
+            let reportTags = [];
+            
+            switch (reportType) {
+                case 'medication_check':
+                    reportTitle = 'Medication Check Report';
+                    reportSummary = 'Analysis of your current medications for interactions, dosage issues, and allergy conflicts.';
+                    reportTags = ['Medications', 'Interactions', 'Safety'];
+                    
+                    // Generate medication check report content
+                    reportContent = generateMockMedicationCheckReport(
+                        medications, 
+                        allergies, 
+                        reportFormat, 
+                        includeRecommendations,
+                        includeAlternatives
+                    );
+                    break;
+                    
+                case 'symptom_check':
+                    reportTitle = 'Symptom Check Report';
+                    reportSummary = 'Analysis of your symptoms and how they relate to your current medications.';
+                    reportTags = ['Symptoms', 'Medications', 'Analysis'];
+                    
+                    // Generate symptom check report content
+                    reportContent = generateMockSymptomCheckReport(
+                        reportFormat, 
+                        includeRecommendations
+                    );
+                    break;
+                    
+                case 'comprehensive':
+                    reportTitle = 'Comprehensive Health Report';
+                    reportSummary = 'Complete analysis of your medications, symptoms, and health profile.';
+                    reportTags = ['Comprehensive', 'Health', 'Analysis'];
+                    
+                    // Generate comprehensive report content
+                    reportContent = generateMockComprehensiveReport(
+                        medications, 
+                        allergies, 
+                        conditions,
+                        userProfile,
+                        reportFormat, 
+                        includeRecommendations,
+                        includeAlternatives,
+                        includeMedicalHistory
+                    );
+                    break;
+            }
+            
+            // Add recipient-specific content
+            if (reportRecipient !== 'self') {
+                reportContent += `
+                    <div class="report-section mt-4">
+                        <h4>Notes for Healthcare Provider</h4>
+                        <p>This report was generated specifically for a ${reportRecipient.replace('_', ' ')}. It contains information that may be relevant to your practice and the patient's care.</p>
+                    </div>
+                `;
+            }
+            
+            return {
+                type: reportType,
+                format: reportFormat,
+                title: reportTitle,
+                summary: reportSummary,
+                tags: reportTags,
+                content: reportContent,
+                date: new Date().toISOString(),
+                recipient: reportRecipient
+            };
+        }
+
+        function generateMockMedicationCheckReport(medications, allergies, format, includeRecommendations, includeAlternatives) {
+            let content = `
+                <div class="report-header">
+                    <h2>Medication Check Report</h2>
+                    <p class="text-muted">Generated on ${new Date().toLocaleDateString()} at ${new Date().toLocaleTimeString()}</p>
+                </div>
+            `;
+            
+            // Add medications section
+            content += `
+                <div class="report-section">
+                    <h3>Medications Analyzed</h3>
+                    <table class="report-table">
+                        <thead>
+                            <tr>
+                                <th>Medication</th>
+                                <th>Dosage</th>
+                                <th>Frequency</th>
+                                <th>Purpose</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+            `;
+            
+            medications.forEach(med => {
+                content += `
+                    <tr>
+                        <td>${med.name}</td>
+                        <td>${med.dosage}</td>
+                        <td>${med.frequency}</td>
+                        <td>${med.reason || 'Not specified'}</td>
+                    </tr>
+                `;
+            });
+            
+            content += `
+                        </tbody>
+                    </table>
+                </div>
+            `;
+            
+            // Add interactions section
+            content += `
+                <div class="report-section">
+                    <h3>Potential Interactions</h3>
+            `;
+            
+            if (medications.length > 1) {
+                content += `
+                    <p>The following potential interactions were identified:</p>
+                    <ul>
+                `;
+                
+                // Generate some mock interactions
+                if (medications.length >= 2) {
+                    content += `
+                        <li>
+                            <strong class="severity-medium">MODERATE</strong>: ${medications[0].name} and ${medications[1].name} may interact, potentially increasing the risk of side effects.
+                            <br>
+                            <small class="text-muted">Recommendation: Monitor for increased drowsiness or dizziness.</small>
+                        </li>
+                    `;
+                }
+                
+                if (medications.length >= 3) {
+                    content += `
+                        <li>
+                            <strong class="severity-low">MILD</strong>: ${medications[0].name} and ${medications[2].name} may have a minor interaction.
+                            <br>
+                            <small class="text-muted">Recommendation: No action needed, but be aware of potential effects.</small>
+                        </li>
+                    `;
+                }
+                
+                content += `
+                    </ul>
+                `;
+            } else {
+                content += `
+                    <p>No potential interactions were identified with a single medication.</p>
+                `;
+            }
+            
+            content += `
+                </div>
+            `;
+            
+            // Add allergy conflicts section
+            content += `
+                <div class="report-section">
+                    <h3>Allergy Conflicts</h3>
+            `;
+            
+            if (allergies.length > 0) {
+                let allergyConflictFound = false;
+                
+                content += `<ul>`;
+                
+                medications.forEach(med => {
+                    allergies.forEach(allergy => {
+                        if (med.name.toLowerCase().includes(allergy.name.toLowerCase())) {
+                            allergyConflictFound = true;
+                            content += `
+                                <li>
+                                    <strong class="severity-high">WARNING</strong>: ${med.name} may contain or be related to ${allergy.name}, which you've listed as an allergen.
+                                    <br>
+                                    <small class="text-muted">Recommendation: Consult with your healthcare provider immediately about this potential allergy conflict.</small>
+                                </li>
+                            `;
+                        }
+                    });
+                });
+                
+                if (!allergyConflictFound) {
+                    content += `<li>No allergy conflicts were identified between your medications and known allergies.</li>`;
+                }
+                
+                content += `</ul>`;
+            } else {
+                content += `<p>No allergies are listed in your profile. Please update your profile with any known allergies.</p>`;
+            }
+            
+            content += `
+                </div>
+            `;
+            
+            // Add dosage analysis if detailed format
+            if (format === 'detailed') {
+                content += `
+                    <div class="report-section">
+                        <h3>Dosage Analysis</h3>
+                        <p>The following observations were made regarding your medication dosages:</p>
+                        <ul>
+                `;
+                
+                medications.forEach(med => {
+                    content += `
+                        <li>
+                            ${med.name} (${med.dosage}): This appears to be within the standard dosage range.
+                        </li>
+                    `;
+                });
+                
+                content += `
+                        </ul>
+                    </div>
+                `;
+            }
+            
+            // Add recommendations if requested
+            if (includeRecommendations) {
+                content += `
+                    <div class="report-section">
+                        <h3>Recommendations</h3>
+                        <ul>
+                            <li>Continue taking your medications as prescribed by your healthcare provider.</li>
+                            <li>Report any new side effects to your healthcare provider promptly.</li>
+                            <li>Consider scheduling a medication review with your healthcare provider every 6-12 months.</li>
+                            <li>Keep an updated list of all your medications, including over-the-counter drugs and supplements.</li>
+                        </ul>
+                    </div>
+                `;
+            }
+            
+            // Add alternative medications if requested
+            if (includeAlternatives) {
+                content += `
+                    <div class="report-section">
+                        <h3>Alternative Medications to Consider</h3>
+                        <p>The following alternatives may be worth discussing with your healthcare provider:</p>
+                        <table class="report-table">
+                            <thead>
+                                <tr>
+                                    <th>Current Medication</th>
+                                    <th>Potential Alternatives</th>
+                                    <th>Potential Benefits</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                `;
+                
+                medications.forEach(med => {
+                    content += `
+                        <tr>
+                            <td>${med.name}</td>
+                            <td>${generateMockAlternatives(med.name).join(', ')}</td>
+                            <td>May have fewer side effects or interactions with your other medications.</td>
+                        </tr>
+                    `;
+                });
+                
+                content += `
+                            </tbody>
+                        </table>
+                        <p class="text-muted mt-2"><strong>Note:</strong> Always consult with your healthcare provider before making any changes to your medication regimen.</p>
+                    </div>
+                `;
+            }
+            
+            // Add disclaimer
+            content += `
+                <div class="report-section mt-5">
+                    <div class="alert alert-info">
+                        <h4 class="alert-heading">Important Disclaimer</h4>
+                        <p>This report is provided as a second opinion and should not replace professional medical advice. The information contained in this report is based on general medical knowledge and may not account for all individual factors that could affect your specific situation.</p>
+                        <p class="mb-0">Always consult with your healthcare provider before making any changes to your medication regimen.</p>
+                    </div>
+                </div>
+            `;
+            
+            return content;
+        }
+
+        function generateMockSymptomCheckReport(format, includeRecommendations) {
+            // Get the last symptom check results from localStorage
+            const lastSymptomResults = JSON.parse(localStorage.getItem('lastSymptomResults') || '{}');
+            const symptoms = lastSymptomResults.symptoms || ['Headache', 'Fatigue'];
+            const severity = lastSymptomResults.severity || 'moderate';
+            const duration = lastSymptomResults.duration || '1-3 days';
+            
+            let content = `
+                <div class="report-header">
+                    <h2>Symptom Check Report</h2>
+                    <p class="text-muted">Generated on ${new Date().toLocaleDateString()} at ${new Date().toLocaleTimeString()}</p>
+                </div>
+            `;
+            
+            // Add symptoms section
+            content += `
+                <div class="report-section">
+                    <h3>Symptoms Reported</h3>
+                    <table class="report-table">
+                        <thead>
+                            <tr>
+                                <th>Symptom</th>
+                                <th>Severity</th>
+                                <th>Duration</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+            `;
+            
+            symptoms.forEach(symptom => {
+                content += `
+                    <tr>
+                        <td>${symptom}</td>
+                        <td>${severity}</td>
+                        <td>${duration}</td>
+                    </tr>
+                `;
+            });
+            
+            content += `
+                        </tbody>
+                    </table>
+                </div>
+            `;
+            
+            // Add medication appropriateness section
+            const medications = JSON.parse(localStorage.getItem('userMedications') || '[]');
+            
+            content += `
+                <div class="report-section">
+                    <h3>Medication Appropriateness</h3>
+            `;
+            
+            if (medications.length > 0) {
+                content += `
+                    <p>The following analysis was performed on your current medications in relation to your symptoms:</p>
+                    <table class="report-table">
+                        <thead>
+                            <tr>
+                                <th>Medication</th>
+                                <th>Appropriateness</th>
+                                <th>Notes</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                `;
+                
+                medications.forEach(med => {
+                    const isAppropriate = Math.random() > 0.3;
+                    
+                    content += `
+                        <tr>
+                            <td>${med.name}</td>
+                            <td>${isAppropriate ? 'Appropriate' : 'May not be ideal'}</td>
+                            <td>${isAppropriate ? 
+                                'This medication appears appropriate for your reported symptoms.' : 
+                                'This medication may not be the most effective option for your current symptoms.'}</td>
+                        </tr>
+                    `;
+                });
+                
+                content += `
+                        </tbody>
+                    </table>
+                `;
+            } else {
+                content += `<p>No medications found in your profile to evaluate.</p>`;
+            }
+            
+            content += `
+                </div>
+            `;
+            
+            // Add detailed analysis if detailed format
+            if (format === 'detailed') {
+                content += `
+                    <div class="report-section">
+                        <h3>Symptom Analysis</h3>
+                        <p>Based on your reported symptoms, the following analysis was performed:</p>
+                        <ul>
+                `;
+                
+                symptoms.forEach(symptom => {
+                    content += `
+                        <li>
+                            <strong>${symptom}</strong>: ${generateMockSymptomAnalysis(symptom)}
+                        </li>
+                    `;
+                });
+                
+                content += `
+                        </ul>
+                    </div>
+                `;
+            }
+            
+            // Add red flags section if any
+            if (symptoms.includes('Chest pain') || symptoms.includes('Shortness of breath') || severity === 'severe') {
+                content += `
+                    <div class="report-section">
+                        <h3>Red Flags</h3>
+                        <div class="alert alert-danger">
+                            <h4 class="alert-heading">Medical Attention Recommended</h4>
+                            <p>Based on your reported symptoms, we recommend seeking medical attention promptly.</p>
+                            <ul>
+                `;
+                
+                if (symptoms.includes('Chest pain')) {
+                    content += `<li>Chest pain can be a sign of a serious condition and should be evaluated by a healthcare professional.</li>`;
+                }
+                
+                if (symptoms.includes('Shortness of breath')) {
+                    content += `<li>Difficulty breathing can be a sign of a serious condition and should be evaluated by a healthcare professional.</li>`;
+                }
+                
+                if (severity === 'severe') {
+                    content += `<li>The severe intensity of your symptoms suggests the need for professional medical evaluation.</li>`;
+                }
+                
+                content += `
+                            </ul>
+                            <p class="mb-0"><strong>Note:</strong> This is not an emergency service. If you're experiencing a medical emergency, please call emergency services immediately.</p>
+                        </div>
+                    </div>
+                `;
+            }
+            
+            // Add recommendations if requested
+            if (includeRecommendations) {
+                content += `
+                    <div class="report-section">
+                        <h3>Recommendations</h3>
+                        <ul>
+                `;
+                
+                if (symptoms.includes('Headache')) {
+                    content += `
+                        <li>Ensure you are staying hydrated and getting adequate rest.</li>
+                        <li>Consider over-the-counter pain relievers as directed on the packaging.</li>
+                        <li>Reduce screen time and ensure proper lighting in your environment.</li>
+                    `;
+                }
+                
+                if (symptoms.includes('Fatigue')) {
+                    content += `
+                        <li>Evaluate your sleep habits and stress levels.</li>
+                        <li>Consider a regular sleep schedule with 7-9 hours of sleep per night.</li>
+                        <li>Moderate physical activity may help improve energy levels.</li>
+                    `;
+                }
+                
+                if (symptoms.includes('Cough') || symptoms.includes('Sore throat')) {
+                    content += `
+                        <li>Stay hydrated and consider using a humidifier.</li>
+                        <li>Warm liquids like tea with honey may help soothe throat irritation.</li>
+                        <li>Over-the-counter lozenges may provide temporary relief.</li>
+                    `;
+                }
+                
+                content += `
+                        <li>Monitor your symptoms and seek medical attention if they worsen or persist.</li>
+                    </ul>
+                </div>
+                `;
+            }
+            
+            // Add disclaimer
+            content += `
+                <div class="report-section mt-5">
+                    <div class="alert alert-info">
+                        <h4 class="alert-heading">Important Disclaimer</h4>
+                        <p>This report is provided as a second opinion and should not replace professional medical advice. The information contained in this report is based on general medical knowledge and may not account for all individual factors that could affect your specific situation.</p>
+                        <p class="mb-0">Always consult with your healthcare provider for proper diagnosis and treatment of medical conditions.</p>
+                    </div>
+                </div>
+            `;
+            
+            return content;
+        }
+
+        function generateMockComprehensiveReport(medications, allergies, conditions, userProfile, format, includeRecommendations, includeAlternatives, includeMedicalHistory) {
+            let content = `
+                <div class="report-header">
+                    <h2>Comprehensive Health Report</h2>
+                    <p class="text-muted">Generated on ${new Date().toLocaleDateString()} at ${new Date().toLocaleTimeString()}</p>
+                </div>
+            `;
+            
+            // Add patient information section
+            content += `
+                <div class="report-section">
+                    <h3>Patient Information</h3>
+                    <table class="report-table">
+                        <tbody>
+                            <tr>
+                                <th>Name</th>
+                                <td>${userProfile.firstName || 'John'} ${userProfile.lastName || 'Doe'}</td>
+                            </tr>
+                            <tr>
+                                <th>Date of Birth</th>
+                                <td>${userProfile.dateOfBirth || '01/01/1980'}</td>
+                            </tr>
+                            <tr>
+                                <th>Gender</th>
+                                <td>${userProfile.gender || 'Not specified'}</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            `;
+            
+            // Add medical history if requested
+            if (includeMedicalHistory) {
+                content += `
+                    <div class="report-section">
+                        <h3>Medical History</h3>
+                `;
+                
+                if (conditions.length > 0) {
+                    content += `
+                        <h4>Medical Conditions</h4>
+                        <ul>
+                    `;
+                    
+                    conditions.forEach(condition => {
+                        content += `<li>${condition.name} (${condition.status || 'Active'})</li>`;
+                    });
+                    
+                    content += `</ul>`;
+                } else {
+                    content += `<p>No medical conditions are listed in your profile.</p>`;
+                }
+                
+                content += `
+                    <h4>Allergies</h4>
+                `;
+                
+                if (allergies.length > 0) {
+                    content += `<ul>`;
+                    
+                    allergies.forEach(allergy => {
+                        content += `<li>${allergy.name} (${allergy.severity || 'Unknown'} severity)</li>`;
+                    });
+                    
+                    content += `</ul>`;
+                } else {
+                    content += `<p>No allergies are listed in your profile.</p>`;
+                }
+                
+                content += `
+                    </div>
+                `;
+            }
+            
+            // Add medications section
+            content += `
+                <div class="report-section">
+                    <h3>Current Medications</h3>
+            `;
+            
+            if (medications.length > 0) {
+                content += `
+                    <table class="report-table">
+                        <thead>
+                            <tr>
+                                <th>Medication</th>
+                                <th>Dosage</th>
+                                <th>Frequency</th>
+                                <th>Purpose</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                `;
+                
+                medications.forEach(med => {
+                    content += `
+                        <tr>
+                            <td>${med.name}</td>
+                            <td>${med.dosage}</td>
+                            <td>${med.frequency}</td>
+                            <td>${med.reason || 'Not specified'}</td>
+                        </tr>
+                    `;
+                });
+                
+                content += `
+                        </tbody>
+                    </table>
+                `;
+            } else {
+                content += `<p>No medications are listed in your profile.</p>`;
+            }
+            
+            content += `
+                </div>
+            `;
+            
+            // Add medication analysis section
+            if (medications.length > 0) {
+                content += `
+                    <div class="report-section">
+                        <h3>Medication Analysis</h3>
+                        
+                        <h4>Potential Interactions</h4>
+                `;
+                
+                if (medications.length > 1) {
+                    content += `
+                        <p>The following potential interactions were identified:</p>
+                        <ul>
+                    `;
+                    
+                    // Generate some mock interactions
+                    if (medications.length >= 2) {
+                        content += `
+                            <li>
+                                <strong class="severity-medium">MODERATE</strong>: ${medications[0].name} and ${medications[1].name} may interact, potentially increasing the risk of side effects.
+                                <br>
+                                <small class="text-muted">Recommendation: Monitor for increased drowsiness or dizziness.</small>
+                            </li>
+                        `;
+                    }
+                    
+                    if (medications.length >= 3) {
+                        content += `
+                            <li>
+                                <strong class="severity-low">MILD</strong>: ${medications[0].name} and ${medications[2].name} may have a minor interaction.
+                                <br>
+                                <small class="text-muted">Recommendation: No action needed, but be aware of potential effects.</small>
+                            </li>
+                        `;
+                    }
+                    
+                    content += `
+                        </ul>
+                    `;
+                } else {
+                    content += `
+                        <p>No potential interactions were identified with a single medication.</p>
+                    `;
+                }
+                
+                // Add allergy conflicts section
+                content += `
+                    <h4>Allergy Conflicts</h4>
+                `;
+                
+                if (allergies.length > 0) {
+                    let allergyConflictFound = false;
+                    
+                    content += `<ul>`;
+                    
+                    medications.forEach(med => {
+                        allergies.forEach(allergy => {
+                            if (med.name.toLowerCase().includes(allergy.name.toLowerCase())) {
+                                allergyConflictFound = true;
+                                content += `
+                                    <li>
+                                        <strong class="severity-high">WARNING</strong>: ${med.name} may contain or be related to ${allergy.name}, which you've listed as an allergen.
+                                        <br>
+                                        <small class="text-muted">Recommendation: Consult with your healthcare provider immediately about this potential allergy conflict.</small>
+                                    </li>
+                                `;
+                            }
+                        });
+                    });
+                    
+                    if (!allergyConflictFound) {
+                        content += `<li>No allergy conflicts were identified between your medications and known allergies.</li>`;
+                    }
+                    
+                    content += `</ul>`;
+                } else {
+                    content += `<p>No allergies are listed in your profile. Please update your profile with any known allergies.</p>`;
+                }
+                
+                content += `
+                    </div>
+                `;
+            }
+            
+            // Add health summary if detailed format
+            if (format === 'detailed') {
+                content += `
+                    <div class="report-section">
+                        <h3>Health Summary</h3>
+                        <p>Based on the information provided in your profile, the following observations have been made:</p>
+                        <ul>
+                `;
+                
+                if (conditions.length > 0) {
+                    conditions.forEach(condition => {
+                        content += `
+                            <li>
+                                Your ${condition.name} appears to be ${condition.status || 'active'} and ${medications.some(med => med.reason && med.reason.toLowerCase().includes(condition.name.toLowerCase())) ? 'is being treated with medication.' : 'may not have a specific medication listed for treatment.'}
+                            </li>
+                        `;
+                    });
+                }
+                
+                content += `
+                            <li>Your medication regimen ${medications.length > 3 ? 'includes multiple medications, which increases the risk of interactions.' : 'is relatively simple, which may reduce the risk of interactions.'}</li>
+                        </ul>
+                    </div>
+                `;
+            }
+            
+            // Add recommendations if requested
+            if (includeRecommendations) {
+                content += `
+                    <div class="report-section">
+                        <h3>Recommendations</h3>
+                        <ul>
+                            <li>Schedule regular check-ups with your healthcare provider to monitor your health conditions.</li>
+                            <li>Keep an updated list of all your medications, including over-the-counter drugs and supplements.</li>
+                            <li>Report any new side effects to your healthcare provider promptly.</li>
+                            <li>Consider a medication review with your healthcare provider every 6-12 months.</li>
+                            <li>Maintain a healthy lifestyle with regular exercise, balanced diet, and adequate sleep.</li>
+                        </ul>
+                    </div>
+                `;
+            }
+            
+            // Add alternative medications if requested
+            if (includeAlternatives && medications.length > 0) {
+                content += `
+                    <div class="report-section">
+                        <h3>Alternative Medications to Consider</h3>
+                        <p>The following alternatives may be worth discussing with your healthcare provider:</p>
+                        <table class="report-table">
+                            <thead>
+                                <tr>
+                                    <th>Current Medication</th>
+                                    <th>Potential Alternatives</th>
+                                    <th>Potential Benefits</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                `;
+                
+                medications.forEach(med => {
+                    content += `
+                        <tr>
+                            <td>${med.name}</td>
+                            <td>${generateMockAlternatives(med.name).join(', ')}</td>
+                            <td>May have fewer side effects or interactions with your other medications.</td>
+                        </tr>
+                    `;
+                });
+                
+                content += `
+                            </tbody>
+                        </table>
+                        <p class="text-muted mt-2"><strong>Note:</strong> Always consult with your healthcare provider before making any changes to your medication regimen.</p>
+                    </div>
+                `;
+            }
+            
+            // Add disclaimer
+            content += `
+                <div class="report-section mt-5">
+                    <div class="alert alert-info">
+                        <h4 class="alert-heading">Important Disclaimer</h4>
+                        <p>This report is provided as a second opinion and should not replace professional medical advice. The information contained in this report is based on general medical knowledge and may not account for all individual factors that could affect your specific situation.</p>
+                        <p class="mb-0">Always consult with your healthcare provider before making any changes to your medication regimen or treatment plan.</p>
+                    </div>
+                </div>
+            `;
+            
+            return content;
+        }
+
+        function generateMockAlternatives(medicationName) {
+            // Common medication alternatives (mock data)
+            const alternativesMap = {
+                'Lisinopril': ['Enalapril', 'Ramipril', 'Losartan', 'Valsartan'],
+                'Metformin': ['Glipizide', 'Glyburide', 'Sitagliptin', 'Empagliflozin'],
+                'Atorvastatin': ['Rosuvastatin', 'Simvastatin', 'Pravastatin', 'Lovastatin'],
+                'Amlodipine': ['Nifedipine', 'Felodipine', 'Diltiazem', 'Verapamil'],
+                'Omeprazole': ['Pantoprazole', 'Lansoprazole', 'Esomeprazole', 'Famotidine'],
+                'Sertraline': ['Fluoxetine', 'Escitalopram', 'Paroxetine', 'Venlafaxine'],
+                'Ibuprofen': ['Naproxen', 'Celecoxib', 'Acetaminophen', 'Meloxicam']
+            };
+            
+            // Check if we have predefined alternatives for this medication
+            for (const med in alternativesMap) {
+                if (medicationName.toLowerCase().includes(med.toLowerCase())) {
+                    return alternativesMap[med];
+                }
+            }
+            
+            // Generate random alternatives if no predefined ones
+            const genericAlternatives = [
+                'Alternative A (Generic)',
+                'Alternative B (Generic)',
+                'Alternative C (Generic)'
+            ];
+            
+            return genericAlternatives;
+        }
+
+        function generateMockSymptomAnalysis(symptom) {
+            // Common symptom analyses (mock data)
+            const symptomAnalysisMap = {
+                'Headache': 'Could be caused by stress, dehydration, eye strain, or medication side effects. If persistent or severe, medical evaluation is recommended.',
+                'Fever': 'Often indicates an infection or inflammatory response. If high (over 102°F/39°C) or persistent, medical evaluation is recommended.',
+                'Cough': 'May be due to irritation, infection, or allergies. If persistent for more than 2 weeks or accompanied by shortness of breath, medical evaluation is recommended.',
+                'Sore throat': 'Often caused by viral infections, but could also be bacterial (strep throat). If severe or lasting more than a week, medical evaluation is recommended.',
+                'Fatigue': 'Can be caused by lack of sleep, stress, medication side effects, or underlying medical conditions. If persistent, medical evaluation is recommended.',
+                'Nausea': 'May be caused by digestive issues, medication side effects, or infections. If severe or persistent, medical evaluation is recommended.',
+                'Vomiting': 'Often due to infections, food poisoning, or medication side effects. If severe, persistent, or accompanied by dehydration, medical evaluation is recommended.',
+                'Diarrhea': 'Can be caused by infections, food intolerance, or medication side effects. If severe, bloody, or persistent, medical evaluation is recommended.',
+                'Constipation': 'Often related to diet, hydration, medication side effects, or lack of physical activity. If severe or persistent, medical evaluation is recommended.',
+                'Abdominal pain': 'Can be caused by various conditions from gas to more serious issues. If severe, persistent, or accompanied by other symptoms, medical evaluation is recommended.',
+                'Back pain': 'Often related to muscle strain, poor posture, or overexertion. If severe, persistent, or accompanied by numbness or weakness, medical evaluation is recommended.',
+                'Joint pain': 'May be caused by inflammation, injury, or arthritis. If severe, persistent, or accompanied by swelling, medical evaluation is recommended.',
+                'Muscle aches': 'Often due to overexertion, stress, or infections. If severe, persistent, or accompanied by weakness, medical evaluation is recommended.',
+                'Dizziness': 'Can be caused by inner ear issues, medication side effects, or blood pressure changes. If severe or persistent, medical evaluation is recommended.',
+                'Shortness of breath': 'May indicate respiratory or cardiac issues. Medical evaluation is strongly recommended, especially if sudden or severe.',
+                'Chest pain': 'Could indicate serious conditions including heart problems. Immediate medical evaluation is strongly recommended.',
+                'Rash': 'May be caused by allergic reactions, infections, or medication side effects. If severe, spreading, or accompanied by other symptoms, medical evaluation is recommended.',
+                'Itching': 'Often due to dry skin, allergic reactions, or medication side effects. If severe or persistent, medical evaluation is recommended.',
+                'Swelling': 'May indicate inflammation, injury, or fluid retention. If severe, persistent, or affecting breathing, medical evaluation is recommended.',
+                'Runny nose': 'Often due to allergies or common cold. If persistent or accompanied by other symptoms, medical evaluation may be recommended.',
+                'Congestion': 'Usually caused by allergies, common cold, or sinusitis. If severe or persistent, medical evaluation may be recommended.',
+                'Sneezing': 'Typically due to allergies or irritants. If severe or persistent, medical evaluation may be recommended.',
+                'Ear pain': 'Often indicates ear infection or pressure changes. If severe or persistent, medical evaluation is recommended.',
+                'Eye redness': 'May be caused by irritation, allergies, or infection. If severe, painful, or affecting vision, medical evaluation is recommended.',
+                'Blurred vision': 'Could indicate various eye conditions or medication side effects. Medical evaluation is recommended, especially if sudden or severe.'
+            };
+            
+            return symptomAnalysisMap[symptom] || 'This symptom may have various causes. If persistent or severe, medical evaluation is recommended.';
+        }
+
+        function viewReport(index) {
+            const reports = JSON.parse(localStorage.getItem('userReports') || '[]');
+            const report = reports[index];
+            
+            if (!report) {
+                return;
+            }
+            
+            currentReportId = index;
+            
+            // Update report title
+            document.getElementById('reportTitle').textContent = report.title;
+            
+            // Update report content
+            document.getElementById('reportContent').innerHTML = report.content;
+            
+            // Hide reports list and show report view
+            document.getElementById('reportsList').style.display = 'none';
+            document.getElementById('reportView').style.display = 'block';
+        }
+
+        function backToReports() {
+            // Hide report view and show reports list
+            document.getElementById('reportView').style.display = 'none';
+            document.getElementById('reportsList').style.display = 'flex';
+            
+            // Reset current report ID
+            currentReportId = null;
+        }
+
+        function deleteReport(index) {
+            if (confirm('Are you sure you want to delete this report?')) {
+                let reports = JSON.parse(localStorage.getItem('userReports') || '[]');
+                reports.splice(index, 1);
+                localStorage.setItem('userReports', JSON.stringify(reports));
+                
+                // Reload reports list
+                loadReports();
+            }
+        }
+
+        function printReport() {
+            window.print();
+        }
+
+        function shareReport() {
+            const modal = new bootstrap.Modal(document.getElementById('shareReportModal'));
+            modal.show();
+        }
+
+        function sendReport() {
+            const providerEmail = document.getElementById('providerEmail').value;
+            
+            if (!providerEmail) {
+                alert('Please enter the provider\'s email address');
+                return;
+            }
+            
+            // Generate random access code
+            const accessCode = Math.random().toString(36).substring(2, 8).toUpperCase();
+            
+            // Hide share modal
+            const shareModal = bootstrap.Modal.getInstance(document.getElementById('shareReportModal'));
+            shareModal.hide();
+            
+            // Show access code modal
+            document.getElementById('accessCode').textContent = accessCode;
+            const accessCodeModal = new bootstrap.Modal(document.getElementById('accessCodeModal'));
+            accessCodeModal.show();
+            
+            // For demo purposes, we'll just show a success message
+            // In a real app, this would send the report to the provider
+        }
+
+        function copyAccessCode() {
+            const accessCode = document.getElementById('accessCode').textContent;
+            navigator.clipboard.writeText(accessCode).then(() => {
+                alert('Access code copied to clipboard!');
+            });
+        }
+    </script>
+</body>
+</html>

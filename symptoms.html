@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Symptom Checker - Medication Second Opinion</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="css/custom.css">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark mb-4">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <img src="images/logo.png" alt="Medication Second Opinion Logo" height="40">
+                Medication Second Opinion
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html"><i class="fas fa-home medical-icon"></i>Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="profile.html"><i class="fas fa-user medical-icon"></i>My Profile</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="medications.html"><i class="fas fa-pills medical-icon"></i>My Medications</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="checks.html"><i class="fas fa-clipboard-check medical-icon"></i>Medication Checks</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="symptoms.html"><i class="fas fa-stethoscope medical-icon"></i>Symptom Checker</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="reports.html"><i class="fas fa-file-medical-alt medical-icon"></i>Reports</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <h1 class="mb-4"><i class="fas fa-stethoscope me-2"></i>Symptom Checker</h1>
+        
+        <div class="row mb-4">
+            <div class="col-md-8">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="mb-0"><i class="fas fa-search me-2"></i>Select Your Symptoms</h5>
+                    </div>
+                    <div class="card-body">
+                        <p>Select the symptoms you're experiencing to check if your current medications are appropriate or if you need medical attention.</p>
+                        
+                        <div class="mb-3">
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="fas fa-search"></i></span>
+                                <input type="text" class="form-control" id="symptomSearch" placeholder="Search for symptoms...">
+                            </div>
+                        </div>
+                        
+                        <div id="commonSymptoms" class="mb-4">
+                            <h6 class="text-primary fw-bold"><i class="fas fa-list-ul me-2"></i>Common Symptoms</h6>
+                            <div id="commonSymptomTags" class="mt-3">
+                                <div class="d-flex align-items-center justify-content-center py-4">
+                                    <div class="loading-spinner"></div>
+                                    <span class="ms-3">Loading symptoms...</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div id="selectedSymptoms" class="mb-4">
+                            <h6 class="text-primary fw-bold"><i class="fas fa-check-circle me-2"></i>Selected Symptoms</h6>
+                            <div id="selectedSymptomsList" class="mt-3">
+                                <p class="text-muted">No symptoms selected yet. Please select at least one symptom above.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="row mb-4">
+                            <div class="col-md-6">
+                                <h6 class="text-primary fw-bold"><i class="fas fa-exclamation-triangle me-2"></i>Symptom Severity</h6>
+                                <p class="small text-muted">For your primary symptom:</p>
+                                <select class="form-select" id="symptomSeverity">
+                                    <option value="mild">Mild - Noticeable but not interfering with daily activities</option>
+                                    <option value="moderate" selected>Moderate - Somewhat interfering with daily activities</option>
+                                    <option value="severe">Severe - Significantly interfering with daily activities</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <h6 class="text-primary fw-bold"><i class="fas fa-calendar-alt me-2"></i>Symptom Duration</h6>
+                                <p class="small text-muted">How long have you had these symptoms?</p>
+                                <select class="form-select" id="symptomDuration">
+                                    <option value="less than 24 hours">Less than 24 hours</option>
+                                    <option value="1-3 days" selected>1-3 days</option>
+                                    <option value="4-7 days">4-7 days</option>
+                                    <option value="1-2 weeks">1-2 weeks</option>
+                                    <option value="more than 2 weeks">More than 2 weeks</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="d-grid">
+                            <button type="button" class="btn btn-primary" onclick="checkSymptoms()">
+                                <i class="fas fa-stethoscope me-2"></i>Analyze Symptoms
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <h5 class="mb-0"><i class="fas fa-info-circle me-2"></i>How It Works</h5>
+                    </div>
+                    <div class="card-body">
+                        <ol class="list-unstyled">
+                            <li class="mb-3 d-flex">
+                                <div class="me-3">
+                                    <span class="badge rounded-pill bg-primary fs-6">1</span>
+                                </div>
+                                <div>
+                                    <strong>Select your symptoms</strong>
+                                    <p class="small text-muted mb-0">Choose all symptoms you're currently experiencing</p>
+                                </div>
+                            </li>
+                            <li class="mb-3 d-flex">
+                                <div class="me-3">
+                                    <span class="badge rounded-pill bg-primary fs-6">2</span>
+                                </div>
+                                <div>
+                                    <strong>Rate severity & duration</strong>
+                                    <p class="small text-muted mb-0">Indicate how severe your symptoms are and how long you've had them</p>
+                                </div>
+                            </li>
+                            <li class="mb-3 d-flex">
+                                <div class="me-3">
+                                    <span class="badge rounded-pill bg-primary fs-6">3</span>
+                                </div>
+                                <div>
+                                    <strong>Get medication advice</strong>
+                                    <p class="small text-muted mb-0">Receive guidance on whether your current medications are appropriate for your symptoms</p>
+                                </div>
+                            </li>
+                            <li class="d-flex">
+                                <div class="me-3">
+                                    <span class="badge rounded-pill bg-primary fs-6">4</span>
+                                </div>
+                                <div>
+                                    <strong>Review recommendations</strong>
+                                    <p class="small text-muted mb-0">See if you should seek medical attention or consider alternative treatments</p>
+                                </div>
+                            </li>
+                        </ol>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="mb-0"><i class="fas fa-exclamation-circle me-2"></i>Important Notice</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="alert alert-warning mb-0">
+                            <p class="mb-2"><strong>This is not a diagnostic tool</strong></p>
+                            <p class="small mb-0">The symptom checker provides general guidance only and should not replace professional medical advice. Always consult with a healthcare provider for proper diagnosis and treatment.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div id="loadingResults" class="text-center my-5" style="display: none;">
+            <div class="loading-spinner large"></div>
+            <p class="mt-3">Analyzing your symptoms and medications...</p>
+            <p class="text-muted small">This may take a few moments</p>
+        </div>
+        
+        <div id="symptomResults" class="result-section">
+            <div class="d-flex align-items-center mb-4">
+                <div class="me-3">
+                    <i class="fas fa-clipboard-list fa-2x text-primary"></i>
+                </div>
+                <div>
+                    <h2 class="mb-0">Symptom Analysis Results</h2>
+                    <p class="text-muted mb-0">Based on the symptoms you reported</p>
+                </div>
+            </div>
+            
+            <div id="medicalAttentionAlert" class="alert alert-danger mb-4" style="display: none;">
+                <div class="d-flex">
+                    <div class="me-3">
+                        <i class="fas fa-exclamation-triangle fa-2x"></i>
+                    </div>
+                    <div>
+                        <h4 class="alert-heading">Medical Attention Recommended</h4>
+                        <p>Based on your symptoms, we recommend seeking medical attention promptly.</p>
+                        <hr>
+                        <p class="mb-0"><strong>Important:</strong> This is not an emergency service. If you're experiencing a medical emergency, please call emergency services immediately.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="row mb-4">
+                <div class="col-md-8">
+                    <div class="card mb-4">
+                        <div class="card-header">
+                            <h5 class="mb-0"><i class="fas fa-pills me-2"></i>Medication Appropriateness</h5>
+                        </div>
+                        <div class="card-body">
+                            <div id="medicationAppropriatenessList">
+                                <div class="d-flex align-items-center justify-content-center py-4">
+                                    <div class="loading-spinner"></div>
+                                    <span class="ms-3">Analyzing medications...</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div id="redFlagsSection" class="card mb-4" style="display: none;">
+                        <div class="card-header bg-danger text-white">
+                            <h5 class="mb-0"><i class="fas fa-exclamation-triangle me-2"></i>Red Flags</h5>
+                        </div>
+                        <div class="card-body">
+                            <div id="redFlagsList">
+                                <!-- Red flags will be displayed here -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-4">
+                    <div class="card mb-4">
+                        <div class="card-header">
+                            <h5 class="mb-0"><i class="fas fa-clipboard-list me-2"></i>Symptom Summary</h5>
+                        </div>
+                        <div class="card-body">
+                            <div id="symptomSummary">
+                                <!-- Symptom summary will be displayed here -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="recommendationsSection" class="card mb-4">
+                <div class="card-header">
+                    <h5 class="mb-0"><i class="fas fa-lightbulb me-2"></i>Recommendations</h5>
+                </div>
+                <div class="card-body">
+                    <div id="recommendationsList">
+                        <!-- Recommendations will be displayed here -->
+                    </div>
+                </div>
+            </div>
+            
+            <div class="d-flex justify-content-between">
+                <button class="btn btn-secondary" onclick="printResults()">
+                    <i class="fas fa-print me-2"></i>Print Results
+                </button>
+                <div>
+                    <button class="btn btn-outline-primary me-2" onclick="window.location.reload()">
+                        <i class="fas fa-redo me-2"></i>New Check
+                    </button>
+                    <button class="btn btn-primary" onclick="saveToReport()">
+                        <i class="fas fa-file-medical me-2"></i>Save to Reports
+                    </button>
+                </div>
+            </div>
+            
+            <div class="alert alert-info mt-4">
+                <div class="d-flex">
+                    <div class="me-3">
+                        <i class="fas fa-info-circle fa-2x"></i>
+                    </div>
+                    <div>
+                        <h5 class="alert-heading">Important Note</h5>
+                        <p class="mb-0">This information is provided as a second opinion and should not replace professional medical advice. Always consult with your healthcare provider before making any changes to your medication regimen or treatment plan.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="bg-light text-center text-lg-start mt-5">
+        <div class="container p-4">
+            <div class="row">
+                <div class="col-lg-4 col-md-12 mb-4 mb-md-0">
+                    <h5>Medication Second Opinion</h5>
+                    <p>
+                        An AI-powered medication assistant that helps patients verify if their prescribed medication is the best option and checks for potential risks.
+                    </p>
+                </div>
+                <div class="col-lg-4 col-md-6 mb-4 mb-md-0">
+                    <h5>Quick Links</h5>
+                    <ul class="list-unstyled mb-0">
+                        <li><a href="#" class="text-decoration-none">About Us</a></li>
+                        <li><a href="#" class="text-decoration-none">How It Works</a></li>
+                        <li><a href="#" class="text-decoration-none">Privacy Policy</a></li>
+                        <li><a href="#" class="text-decoration-none">Terms of Service</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-4 col-md-6 mb-4 mb-md-0">
+                    <h5>Contact Us</h5>
+                    <ul class="list-unstyled mb-0">
+                        <li><i class="fas fa-envelope me-2"></i><a href="mailto:support@medsecondopinion.com" class="text-decoration-none">support@medsecondopinion.com</a></li>
+                        <li><i class="fas fa-phone me-2"></i><a href="tel:+1234567890" class="text-decoration-none">+1 (234) 567-890</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="text-center p-3" style="background-color: rgba(0, 0, 0, 0.05);">
+            <div class="mb-2">
+                <span class="badge bg-primary me-1">HIPAA Compliant</span>
+                <span class="badge bg-primary me-1">Secure</span>
+                <span class="badge bg-primary">Evidence-Based</span>
+            </div>
+            <p class="mb-0">© 2025 Medication Second Opinion - This application is not a substitute for professional medical advice.</p>
+            <p class="small text-muted mb-0">Always consult with a qualified healthcare provider before making any changes to your medication regimen.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+        // Common symptoms list
+        const commonSymptoms = [
+            'Headache', 'Fever', 'Cough', 'Sore throat', 'Fatigue',
+            'Nausea', 'Vomiting', 'Diarrhea', 'Constipation', 'Abdominal pain',
+            'Back pain', 'Joint pain', 'Muscle aches', 'Dizziness', 'Shortness of breath',
+            'Chest pain', 'Rash', 'Itching', 'Swelling', 'Runny nose',
+            'Congestion', 'Sneezing', 'Ear pain', 'Eye redness', 'Blurred vision'
+        ];
+        
+        // Selected symptoms array
+        let selectedSymptoms = [];
+        
+        // Symptom Checker page specific JavaScript
+        document.addEventListener('DOMContentLoaded', function() {
+            // Check if user is logged in
+            const token = localStorage.getItem('token');
+            const userId = localStorage.getItem('userId');
+            
+            if (!token || !userId) {
+                // Redirect to login page if not logged in
+                window.location.href = 'index.html';
+                return;
+            }
+            
+            // Load common symptoms
+            loadCommonSymptoms();
+            
+            // Set up symptom search
+            document.getElementById('symptomSearch').addEventListener('input', function(e) {
+                filterSymptoms(e.target.value);
+            });
+        });
+
+        function loadCommonSymptoms() {
+            const commonSymptomTagsElement = document.getElementById('commonSymptomTags');
+            let html = '';
+            
+            commonSymptoms.forEach(symptom => {
+                html += `<span class="symptom-tag" onclick="toggleSymptom('${symptom}')">${symptom}</span>`;
+            });
+            
+            commonSymptomTagsElement.innerHTML = html;
+        }
+
+        function filterSymptoms(searchTerm) {
+            const commonSymptomTagsElement = document.getElementById('commonSymptomTags');
+            let html = '';
+            
+            const filteredSymptoms = commonSymptoms.filter(symptom => 
+                symptom.toLowerCase().includes(searchTerm.toLowerCase())
+            );
+            
+            if (filteredSymptoms.length === 0) {
+                html = `<p class="text-muted">No matching symptoms found. Try a different search term.</p>`;
+            } else {
+                filteredSymptoms.forEach(symptom => {
+                    const isSelected = selectedSymptoms.includes(symptom);
+                    html += `<span class="symptom-tag ${isSelected ? 'selected' : ''}" onclick="toggleSymptom('${symptom}')">${symptom}</span>`;
+                });
+            }
+            
+            commonSymptomTagsElement.innerHTML = html;
+        }
+
+        function toggleSymptom(symptom) {
+            const index = selectedSymptoms.indexOf(symptom);
+            
+            if (index === -1) {
+                // Add symptom
+                selectedSymptoms.push(symptom);
+            } else {
+                // Remove symptom
+                selectedSymptoms.splice(index, 1);
+            }
+            
+            // Update UI
+            updateSelectedSymptoms();
+            
+            // Update common symptoms display
+            const tags = document.querySelectorAll('.symptom-tag');
+            tags.forEach(tag => {
+                if (tag.textContent === symptom) {
+                    tag.classList.toggle('selected');
+                }
+            });
+        }
+
+        function updateSelectedSymptoms() {
+            const selectedSymptomsListElement = document.getElementById('selectedSymptomsList');
+            
+            if (selectedSymptoms.length === 0) {
+                selectedSymptomsListElement.innerHTML = `<p class="text-muted">No symptoms selected yet. Please select at least one symptom above.</p>`;
+                return;
+            }
+            
+            let html = '<div class="selected-symptoms-container">';
+            selectedSymptoms.forEach(symptom => {
+                html += `
+                    <div class="selected-symptom-tag">
+                        <span>${symptom}</span>
+                        <button type="button" class="btn-close btn-close-white" onclick="toggleSymptom('${symptom}')" aria-label="Remove"></button>
+                    </div>
+                `;
+            });
+            html += '</div>';
+            
+            selectedSymptomsListElement.innerHTML = html;
+        }
+
+        function checkSymptoms() {
+            if (selectedSymptoms.length === 0) {
+                alert('Please select at least one symptom');
+                return;
+            }
+            
+            // Get severity and duration
+            const severity = document.getElementById('symptomSeverity').value;
+            const duration = document.getElementById('symptomDuration').value;
+            
+            // Show loading indicator
+            document.getElementById('loadingResults').style.display = 'block';
+            document.getElementById('symptomResults').style.display = 'none';
+            
+            // For demo purposes, we'll use mock data and simulate API delay
+            // In a real app, this would call the API
+            setTimeout(() => {
+                const medications = JSON.parse(localStorage.getItem('userMedications') || '[]');
+                
+                // Generate mock results
+                const results = generateMockSymptomResults(selectedSymptoms, severity, duration, medications);
+                
+                // Update UI with results
+                displaySymptomResults(results, severity, duration);
+                
+                // Hide loading indicator
+                document.getElementById('loadingResults').style.display = 'none';
+                
+                // Show results section
+                document.getElementById('symptomResults').style.display = 'block';
+                
+                // Scroll to results
+                document.getElementById('symptomResults').scrollIntoView({ behavior: 'smooth' });
+                
+                // Store results in localStorage for report generation
+                localStorage.setItem('lastSymptomResults', JSON.stringify({
+                    symptoms: selectedSymptoms,
+                    severity,
+                    duration,
+                    ...results
+                }));
+            }, 2000);
+        }
+
+        function generateMockSymptomResults(symptoms, severity, duration, medications) {
+            const results = {
+                requiresMedicalAttention: false,
+                redFlags: [],
+                medicationAppropriateness: [],
+                recommendations: []
+            };
+            
+            // Check for red flags and medical attention
+            if (severity === 'severe') {
+                results.requiresMedicalAttention = true;
+                results.redFlags.push({
+                    description: `Your ${symptoms[0]} is severe and may require medical attention.`,
+                    recommendation: 'Consult a healthcare provider promptly.'
+                });
+            }
+            
+            if (symptoms.includes('Chest pain')) {
+                results.requiresMedicalAttention = true;
+                results.redFlags.push({
+                    description: 'Chest pain can be a sign of a serious condition.',
+                    recommendation: 'Seek medical attention immediately.'
+                });
+            }
+            
+            if (symptoms.includes('Shortness of breath')) {
+                results.requiresMedicalAttention = true;
+                results.redFlags.push({
+                    description: 'Difficulty breathing can be a sign of a serious condition.',
+                    recommendation: 'Seek medical attention promptly.'
+                });
+            }
+            
+            if (duration === 'more than 2 weeks' && (symptoms.includes('Fatigue') || symptoms.includes('Weight loss'))) {
+                results.requiresMedicalAttention = true;
+                results.redFlags.push({
+                    description: 'Persistent fatigue or weight loss should be evaluated by a healthcare provider.',
+                    recommendation: 'Schedule an appointment with your doctor.'
+                });
+            }
+            
+            // Check medication appropriateness
+            if (medications.length > 0) {
+                medications.forEach(medication => {
+                    const name = medication.name.toLowerCase();
+                    let isAppropriate = true;
+                    let reason = '';
+                    let alternative = '';
+                    
+                    // Check for common medication-symptom mismatches
+                    if (name.includes('ibuprofen') && symptoms.includes('Abdominal pain')) {
+                        isAppropriate = false;
+                        reason = 'Ibuprofen can cause or worsen stomach pain and may not be appropriate if you are experiencing abdominal pain.';
+                        alternative = 'Acetaminophen (Tylenol)';
+                    } else if (name.includes('aspirin') && symptoms.includes('Nausea')) {
+                        isAppropriate = false;
+                        reason = 'Aspirin can cause stomach upset and may worsen nausea.';
+                        alternative = 'Acetaminophen (Tylenol)';
+                    } else if (name.includes('diphenhydramine') && symptoms.includes('Dizziness')) {
+                        isAppropriate = false;
+                        reason = 'Diphenhydramine can cause dizziness as a side effect.';
+                        alternative = 'Loratadine (Claritin) or Cetirizine (Zyrtec)';
+                    } else if (name.includes('decongestant') && symptoms.includes('Headache')) {
+                        isAppropriate = Math.random() > 0.5; // Random for demo
+                        if (!isAppropriate) {
+                            reason = 'Some decongestants can cause headaches as a side effect.';
+                            alternative = 'Saline nasal spray';
+                        }
+                    } else if (Math.random() > 0.7) { // Random for demo
+                        isAppropriate = false;
+                        reason = `${medication.name} may not be the most effective option for your current symptoms.`;
+                        alternative = 'Consult with your healthcare provider for alternatives';
+                    }
+                    
+                    results.medicationAppropriateness.push({
+                        medication: medication.name,
+                        isAppropriate,
+                        reason,
+                        alternative
+                    });
+                });
+            }
+            
+            // Generate recommendations
+            if (symptoms.includes('Headache')) {
+                results.recommendations.push({
+                    type: 'lifestyle',
+                    description: 'Ensure you are staying hydrated and getting adequate rest.',
+                    importance: 'medium'
+                });
+            }
+            
+            if (symptoms.includes('Fatigue')) {
+                results.recommendations.push({
+                    type: 'lifestyle',
+                    description: 'Consider evaluating your sleep habits and stress levels.',
+                    importance: 'medium'
+                });
+            }
+            
+            if (symptoms.includes('Cough') || symptoms.includes('Sore throat')) {
+                results.recommendations.push({
+                    type: 'lifestyle',
+                    description: 'Stay hydrated and consider using a humidifier.',
+                    importance: 'medium'
+                });
+            }
+            
+            // Add general recommendations
+            results.recommendations.push({
+                type: 'general',
+                description: 'Monitor your symptoms and seek medical attention if they worsen or persist.',
+                importance: 'high'
+            });
+            
+            if (results.requiresMedicalAttention) {
+                results.recommendations.push({
+                    type: 'medical',
+                    description: 'Based on your symptoms, we recommend consulting with a healthcare provider.',
+                    importance: 'high'
+                });
+            }
+            
+            return results;
+        }
+
+        function displaySymptomResults(results, severity, duration) {
+            // Display medical attention alert if needed
+            document.getElementById('medicalAttentionAlert').style.display = results.requiresMedicalAttention ? 'block' : 'none';
+            
+            // Display symptom summary
+            const symptomSummaryElement = document.getElementById('symptomSummary');
+            let symptomSummaryHtml = `
+                <ul class="list-group list-group-flush">
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        <span>Symptoms</span>
+                        <span>${selectedSymptoms.join(', ')}</span>
+                    </li>
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        <span>Severity</span>
+                        <span class="severity-${severity}">${severity.toUpperCase()}</span>
+                    </li>
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        <span>Duration</span>
+                        <span>${duration}</span>
+                    </li>
+                </ul>
+            `;
+            symptomSummaryElement.innerHTML = symptomSummaryHtml;
+            
+            // Display medication appropriateness
+            const medicationAppropriatenessElement = document.getElementById('medicationAppropriatenessList');
+            let medicationHtml = '';
+            
+            if (results.medicationAppropriateness.length === 0) {
+                medicationHtml = `
+                    <div class="alert alert-info">
+                        <i class="fas fa-info-circle me-2"></i>No medications found in your profile to evaluate.
+                    </div>
+                `;
+            } else {
+                medicationHtml = `<div class="list-group">`;
+                
+                results.medicationAppropriateness.forEach(item => {
+                    medicationHtml += `
+                        <div class="list-group-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <h6 class="mb-1">${item.medication}</h6>
+                                <span class="badge ${item.isAppropriate ? 'bg-success' : 'bg-warning text-dark'}">
+                                    ${item.isAppropriate ? 'Appropriate' : 'May Not Be Ideal'}
+                                </span>
+                            </div>
+                            ${!item.isAppropriate ? `
+                                <p class="mb-1">${item.reason}</p>
+                                <small class="text-muted">
+                                    <i class="fas fa-exchange-alt me-1"></i>Potential alternative: ${item.alternative}
+                                </small>
+                            ` : `
+                                <small class="text-muted">
+                                    <i class="fas fa-check-circle me-1"></i>This medication appears appropriate for your symptoms.
+                                </small>
+                            `}
+                        </div>
+                    `;
+                });
+                
+                medicationHtml += `</div>`;
+            }
+            
+            medicationAppropriatenessElement.innerHTML = medicationHtml;
+            
+            // Display red flags
+            const redFlagsSectionElement = document.getElementById('redFlagsSection');
+            const redFlagsListElement = document.getElementById('redFlagsList');
+            
+            if (results.redFlags.length > 0) {
+                let redFlagsHtml = '';
+                
+                results.redFlags.forEach(flag => {
+                    redFlagsHtml += `
+                        <div class="alert alert-danger mb-3">
+                            <h6 class="alert-heading"><i class="fas fa-exclamation-triangle me-2"></i>${flag.description}</h6>
+                            <p class="mb-0"><strong>Recommendation:</strong> ${flag.recommendation}</p>
+                        </div>
+                    `;
+                });
+                
+                redFlagsListElement.innerHTML = redFlagsHtml;
+                redFlagsSectionElement.style.display = 'block';
+            } else {
+                redFlagsSectionElement.style.display = 'none';
+            }
+            
+            // Display recommendations
+            const recommendationsListElement = document.getElementById('recommendationsList');
+            let recommendationsHtml = '';
+            
+            if (results.recommendations.length > 0) {
+                recommendationsHtml = `<div class="row">`;
+                
+                results.recommendations.forEach(recommendation => {
+                    let icon = 'fas fa-info-circle';
+                    let bgColor = 'bg-info';
+                    
+                    if (recommendation.type === 'lifestyle') {
+                        icon = 'fas fa-heart';
+                        bgColor = 'bg-success';
+                    } else if (recommendation.type === 'medical') {
+                        icon = 'fas fa-user-md';
+                        bgColor = 'bg-warning';
+                    }
+                    
+                    recommendationsHtml += `
+                        <div class="col-md-6 mb-3">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <div class="d-flex">
+                                        <div class="me-3">
+                                            <span class="recommendation-icon ${bgColor}">
+                                                <i class="${icon}"></i>
+                                            </span>
+                                        </div>
+                                        <div>
+                                            <p class="mb-0">${recommendation.description}</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                });
+                
+                recommendationsHtml += `</div>`;
+            } else {
+                recommendationsHtml = `
+                    <div class="alert alert-info">
+                        <i class="fas fa-info-circle me-2"></i>No specific recommendations at this time.
+                    </div>
+                `;
+            }
+            
+            recommendationsListElement.innerHTML = recommendationsHtml;
+        }
+
+        function printResults() {
+            window.print();
+        }
+
+        function saveToReport() {
+            // For demo purposes, we'll just show a success message
+            const alertHTML = `
+                <div class="alert alert-success alert-dismissible fade show" role="alert">
+                    <i class="fas fa-check-circle me-2"></i>Symptom check results saved to reports!
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            `;
+            document.querySelector('.container').insertAdjacentHTML('afterbegin', alertHTML);
+            
+            // Remove alert after 3 seconds
+            setTimeout(() => {
+                const alert = document.querySelector('.alert-dismissible');
+                if (alert) {
+                    alert.remove();
+                }
+            }, 3000);
+            
+            // Save to reports in localStorage
+            const report = {
+                type: 'symptom_check',
+                date: new Date().toISOString(),
+                title: 'Symptom Check Report',
+                content: document.getElementById('symptomResults').innerHTML
+            };
+            
+            let reports = JSON.parse(localStorage.getItem('userReports') || '[]');
+            reports.unshift(report);
+            localStorage.setItem('userReports', JSON.stringify(reports));
+        }
+    </script>
+</body>
+</html>
